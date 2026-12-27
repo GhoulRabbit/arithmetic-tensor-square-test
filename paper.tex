@@ -21,7 +21,7 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries Geometric bounds and fusion for the square test\\ in arithmetic tensor geometry\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.1, 27 December 2026
+\vspace{3pt}Version 1.2, 27 December 2026
 \end{center}
 
 \noindent\textbf{Abstract.}
@@ -670,6 +670,18 @@ The two linear terms of opposite sign in the distance expansions
 give \eqref{eq:binary-floor}. The difference \(\log q-\log2\)
 is obtained without requiring an alphabet of size \(q/2\).
 
+\paragraph{Formal verification.}
+The Lean theorem \texttt{Square157.register\_change} proves the
+algebraic assertion for every \(q\ge2\). The same integral \(P,Q\)
+with entries in \(\{0,1\}\) work for all \(r\) and all rational \(C\)
+with odd entry denominators and identity reduction at two.
+It constructs the orbit \((B_n)_{n\in\mathbb Z}\) starting at the
+displayed contraction, with \(B_n(B_{n+1})^{t_H}=
+(B_{n+1})^{t_H}B_n=I\) and reductions of period dividing six.
+The formalization uses the vertical input order \((z,s,\xi)\).
+The strip comparisons, transport estimates and the deduction of
+Theorem~\ref{thm:oblique-binary} are proved in the text.
+
 \subsection{The adjacent-pair recurrence}
 
 We recall Nilsson's quotient construction \cite{sqNil} to check that
@@ -760,6 +772,18 @@ The expression in parentheses is decreasing on \([4/5,1]\),
 as is seen by squaring the derivative comparison, which reduces to
 \(u^4+u^2>1\). At \(q=2\) the improvement is
 \((3-\sqrt5)\log2\).
+
+The Lean theorem \texttt{Square157.strict\_improvement}
+verifies the strict inequality between the two explicit bounds
+for all integers \(q\ge2\). It uses an algebraic comparison.
+For \(c=1-\sqrt2/2\), the identity
+\[
+ (u-c)^2(1+u^2)-u^4=(1-u)(2cu^2-u/2+c^2)
+\]
+gives \((u-c)\sqrt{1+u^2}>u^2\) on \(4/5\le u<1\).
+Together with
+\(\ell+u^2b\le\sqrt{1+u^2}\sqrt{\ell^2+u^2b^2}\),
+this gives the strict gap. The limit is proved in the text.
 
 \subsection{Several vertical terminals}
 
@@ -2880,7 +2904,8 @@ tensor geometry, to read the original OpenAI papers and to seek
 a stronger result on the square test.
 Astra identified Eto's Problem~7.13,
 developed the mathematical arguments, wrote and ran the finite
-checks, reviewed the sources and drafted the manuscript.
+checks, formalized the results identified in Section~3 in Lean~4,
+reviewed the sources and drafted the manuscript.
 
 \begin{thebibliography}{99}
 \raggedright

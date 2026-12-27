@@ -1,0 +1,20 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Register.lean 748c79377d6a41b35f469a8ee36688efa2352bc72b8e5b88f42b82c3dc63e31b
+'Square157.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square157.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Blocks.lean fdf70a069a191ac87977d38280bd1347b11096ddabe92b7957c38759707c967e
+'Square157.all_alphabets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Orbit.lean c3b7db6228b9ad768db10204c15c3490367982b5020a5c8a2cc3a6fb70890f29
+'Square157.woven_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square157.remote_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lift.lean 7be58b02714f3191425999c98452eb35c0699cc87a0fb7cb98365039d0f247c7
+'Square157.inverse_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bilateral.lean 5b741d15e3d8321362ae9479edb8185a24b15cb4a50b823b2e1309ab0bfc0fb6
+'Square157.lift_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Change.lean 1e2690d469b338ea5eea7c49b2207a6466e5acfc7a1d12f7d2232b3b1de08f5d
+'Square157.common_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square157.arbitrary_remote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square157.register_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+Improvement.lean f67c319aec18e73d924b729037b30d6e6a521d6d137651df2fa8a8010891700b
+'Square157.strict_improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+All modules rebuilt. All displayed dependencies passed.
