@@ -10,10 +10,6 @@
       "sha256": "590e264ed1e61c8c50d5475f952501607534faa387c784c2ac9d7ac35fa460dd"
     },
     {
-      "url": "https://mathscidoc.bimsa.cn/api/papers/2612.00015/files/pdf",
-      "sha256": "a8d66b91e046d2c9037fbf63c954986df6fc9461d0a9964cf64477fd20ca596b"
-    },
-    {
       "url": "https://raw.githubusercontent.com/husiling8/binary-square-test/main/paper/binary-square-test.pdf",
       "sha256": "3f0e8d2edca7be80be8c955c5b35aeb10729ba6bb4aebe8d67d9b111a9d5671d",
       "revision": "5a7ab0e45599e4274256780de3a04a2cc02615b3"

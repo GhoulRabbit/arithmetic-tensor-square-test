@@ -1,9 +1,9 @@
 Python 3.12.14 NumPy 2.3.5
 
 check-source.py SHA256 193cf007594ebb9efbe2b48064eaa0ea669701812f5e56f792574ad06fe17943
-Labels 61 bibliography items 19 hexadecimal rows 6 PASS
-paper.tex a41459e96d15320a840e3b63c1468c80c2074ec5ef94df5289cde837ee0f3737
-paper.pdf 4471e5a10a04f81c7edb661ca77a0c2de130738347881530b0973abb085c4144
+Labels 61 bibliography items 18 hexadecimal rows 6 PASS
+paper.tex 3435169e81acf539809979dcacf7f023fd06dea223c77355ee3401a8d495b81d
+paper.pdf 4cadf2f9e70e1e01eb201ffd54b2857cc2cfb5d9d3edaace1a5ef699eeeaa1cc
 
 check-bidirectional.py SHA256 880f7d3809ba9d6080c43fe063a889e7dbcf15c60cd9e59c30681b514d2e07ee
 PASS, arithmetic over F2, W = W0 and Wi gamma(Wi+1) = I cyclically

@@ -1,16 +1,16 @@
 XeLaTeX, three passes with shell escape disabled.
-Source SHA-256 a41459e96d15320a840e3b63c1468c80c2074ec5ef94df5289cde837ee0f3737
-PDF SHA-256 4471e5a10a04f81c7edb661ca77a0c2de130738347881530b0973abb085c4144
+Source SHA-256 3435169e81acf539809979dcacf7f023fd06dea223c77355ee3401a8d495b81d
+PDF SHA-256 4cadf2f9e70e1e01eb201ffd54b2857cc2cfb5d9d3edaace1a5ef699eeeaa1cc
 A4, 47 pages. Pages numbered consecutively.
-Most frequent fonts and sizes [(('TimesNewRomanPSMT', 12.0), 72999), (('TeXGyreTermesMath-Regular', 12.0), 7343), (('TimesNewRomanPS-ItalicMT', 12.0), 5782), (('TeXGyreTermesMath-Regular', 8.4), 2237), (('TimesNewRomanPS-BoldMT', 14.3), 804)]
+Most frequent fonts and sizes [(('TimesNewRomanPSMT', 12.0), 72715), (('TeXGyreTermesMath-Regular', 12.0), 7343), (('TimesNewRomanPS-ItalicMT', 12.0), 5782), (('TeXGyreTermesMath-Regular', 8.4), 2237), (('TimesNewRomanPS-BoldMT', 14.3), 804)]
 Last-pass TeX diagnostics 0
 
 name                                 type              encoding         emb sub uni object ID
 ------------------------------------ ----------------- ---------------- --- --- --- ---------
-MXSQLF+TimesNewRomanPS-BoldMT        CID TrueType      Identity-H       yes yes yes      4  0
-NNZVUQ+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes      6  0
-SURPNB+TeXGyreTermesMath-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes      8  0
-FBKJQC+MSAM10                        Type 1C           Builtin          yes yes yes     10  0
-FAFABP+TimesNewRomanPS-ItalicMT      CID TrueType      Identity-H       yes yes yes     13  0
-LICLFB+LMMono10-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     73  0
-BVXUEL+LMMono12-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     75  0
+RZDLGI+TimesNewRomanPS-BoldMT        CID TrueType      Identity-H       yes yes yes      4  0
+BEQMVV+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes      6  0
+DGTLLC+TeXGyreTermesMath-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes      8  0
+LCFTWQ+MSAM10                        Type 1C           Builtin          yes yes yes     10  0
+UGRNSW+TimesNewRomanPS-ItalicMT      CID TrueType      Identity-H       yes yes yes     13  0
+SWUCOC+LMMono10-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     72  0
+ULAMSP+LMMono12-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     74  0
