@@ -1,0 +1,3001 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\hypersetup{pdftitle={Geometric bounds and fusion for the square test in arithmetic tensor geometry},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Geometric bounds and fusion for the square test\\ in arithmetic tensor geometry\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 27 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+For Eto's square test, Problem~7.13, we improve Nilsson's oblique
+lower bound for every alphabet size and prove the full value for
+lifts arising from involutive and Hecke braid operators in every
+dimension. For three symbols the universal lower bound rises from
+$2.90912\ldots\log 3$ to $3.45701\ldots\log 3$, with conjectured
+value $4\log 3$. Four auxiliary wires reduce one register to a bit
+while retaining its projected displacement. To prove equality,
+we convert strip estimates into a multiplicative functional on
+commuting classes and prove rigidity for a rectangular $T$-system
+on a hook. We also determine exactly how many spectral residues
+are needed for the composition-factor inequalities to certify
+the value of $I+2P$, where $P$ exchanges two registers
+of dimension $d\ge3$. For the family $I-P/s$ on half-integral
+shifts, allowing iterated horizontal duals and all horizontal lines,
+the threshold is $d-1$ residues modulo $d$. For the full family of ternary lifts, no fixed finite pool of
+auxiliary crossings suffices under products, direct sums and
+subquotients.
+
+\section{The square test and the main results}
+\label{sq:statement}
+
+Place two pairs of opposite terminals at $(-1,0),(1,0)$ and
+$(0,-1),(0,1)$. The first point in each pair is the input.
+A rational matrix $T$ on $K\otimes V$ defines a four-leg tensor
+there, with coefficients $T_{i'j',ij}$ in the terminal order
+$i,i',j,j'$. Denote its value by $F_\square(T)$.
+An identity wire of dimension $m$ on a segment of length $l$
+has value $l\log m$. All logarithms are natural.
+
+Take $\dim K=\dim V=q$. The identity $I$ is a pair of
+independent wires, so $F_\square(I)=4\log q$. This is also
+an upper bound for every matrix in this format, by sending
+the four legs from the origin. Eto \cite[Problem~7.13]{sqEto}
+asks whether every integral matrix $T\equiv I\bmod 2$ attains
+this bound for each of four classes of geometric functionals.
+We call such a matrix a \emph{lift}. We may allow entries in
+$\mathbb Z_{(2)}$, the rationals with odd denominator, since
+clearing odd denominators leaves both the value and the
+congruence unchanged.
+
+Throughout, $F$ may be any translation-invariant rational
+preflat on the plane in the sense of
+\cite[Definition~3.2]{sqEto}. It vanishes at zero, is monotone
+under restrictions to nonzero tensors by local linear maps,
+is additive on tensor products of nonzero tensors, and respects
+grouping of coincident legs and insertion of trivial legs.
+The binary wire is normalized as above. Translation invariance
+refers to moving all sites by the same vector.
+Every functional in the four classes of the question has these
+properties on nonzero rational tensors by
+\cite[Proposition~3.10, Theorem~A.11(c) and Remark~A.15]{sqEto}.
+We use neither a sum inequality nor a modularity assumption.
+
+\subsection{A bound for every lift}
+\label{sq:geometric-summary}
+
+\begin{theorem}\label{sq:general}
+Let $q\ge2$ and $a=2/(q(q+\sqrt{q^2-4}))$. Every lift satisfies
+\[
+ F_\square(T)\ \ge\
+ 2\left(a\log q+(1-a)\log2+
+       \sqrt{\log^2 q+(1-a)^2\log^2(q/2)}\right).
+\]
+\end{theorem}
+
+This is the square case of Theorem~\ref{thm:oblique-binary}
+below. Compared with the bound
+$2(a+\sqrt{1+(1-a)^2})\log q$ in Nilsson's public draft
+\cite{sqNil}, the gain is strictly greater than
+$(2-\sqrt2)\log 2$ for every finite $q$ and tends to this
+constant. The leading term remains $2\sqrt2\log q$.
+For $q=2$ the theorem recovers the full value. The general
+square test remains open for $q\ge3$.
+
+Under the existence of a modular spectral flat, OpenAI
+\cite[Theorem~8.1]{sqATG} obtains the shared-label lower bound
+on every lift for a supremum of ordinary values. Eto's
+Theorem~7.11 gives equality for each modular flat. The adelic comparison
+theorems \cite[Theorem~A.1]{sqADL} and
+\cite[Theorem~1.3]{sqSAC} construct geometric functionals
+together with local measurements. Here the quantifier is over
+all the functionals above. Eto's Theorem~7.8 handles a full
+diagonal support with arbitrary nonzero coefficients.
+Lanqing \cite[Theorem~1.1]{sqLan} proved the binary case for
+every translation-invariant rational preflat. Li
+\cite[Theorem~1]{sqLi} proved binary maximality for flats by
+grid multiplicity, including the symmetric fusions of successive
+binary rows and specified padded lifts. Related work in
+\cite[notes 10, 12, 18, 19 and 32]{sqNotes} treats matrix
+pencils, complete flags, boundary inverses and the frequency
+of a prescribed deficit on finite grids.
+
+The basic geometric difficulty already appears for three
+symbols. Restricting a horizontal register to two symbols
+loses the amount $\log(3/2)$ in its logarithmic dimension.
+To retain the projection of that loss in a chosen direction,
+we add a ternary and a binary wire at each end, pointing
+in opposite directions. The resulting binary crossing has an
+invertible orbit under inverse partial transposition. Six
+identities of order twelve over $\mathbb F_2$ suffice to
+verify this. We can then use the binary strip argument at
+each level of Nilsson's vertical recurrence.
+Theorem~\ref{sq:oblique-cert} allows additional information on
+composition factors at any one of those levels. In particular
+the square value is maximal if the vertical matrix entries, acting
+on the horizontal register, admit an invariant flag with successive dimensions at most two.
+For a ternary lift this includes every proper nonzero rational
+invariant subspace.
+
+\subsection{Equality for families of braid operators}
+
+A single adjacent pairing in a $d$-dimensional strip leads to the
+recursion $r_{m+1}=d r_m-r_{m-1}$. At $d=2$ the dimensions
+are $m+1$. For $d>2$ they grow exponentially and the
+concavity argument no longer forces equality. We bring in additional
+composition factors organized by
+rectangles of arbitrary width and bounded height or by their
+transposes. Both terms of the resulting recurrence are
+essential for the rigidity argument.
+
+Write $H=\mathbb Q^d$, $d\ge2$, and let $P$ be the ordinary
+flip on $H\otimes H$. An involutive braid operator on $H$ is a
+rational map $B:H^{\otimes2}\to H^{\otimes2}$ satisfying
+\[
+ B^2=I,\qquad
+ B_{12}B_{23}B_{12}=B_{23}B_{12}B_{23}.
+\]
+For $r=3,5$ write $c_r(B)$ for the trace of $B_{12}B_{23}
+\cdots B_{r-1,r}$ on $H^{\otimes r}$. Set
+\[
+ R_B(t)=P(B+tI).
+\]
+
+\begin{theorem}\label{sq:main}
+Suppose $B$ is an involutive braid operator and
+$c_3(B)=c_5(B)=d$. For any $t\in\mathbb Q^\times$ with
+$1/t\notin\mathbb Z$, every translation-invariant rational preflat
+on the plane satisfies
+\[
+                       F_\square(R_B(t))=4\log d .
+\]
+More generally, choose rational numbers $k_1,\ldots,k_r$ and
+$u_1,\ldots,u_s$ such that $u_j+k_i\notin\mathbb Z$ for all $i,j$.
+Build an $r$-row, $s$-column grid with horizontal registers going
+right, vertical registers going up, and crossing
+$R_B(1/(u_j+k_i))$ at $(i,j)$. Group the inputs and outputs on
+each of its four sides into a single leg, placed at the corresponding
+point of the square. The value is
+\[
+                              2(r+s)\log d .
+\]
+\end{theorem}
+
+\begin{corollary}\label{sq:integral}
+Suppose $B$ is an involutive braid operator with entries
+integral at two and $B\equiv P\bmod 2$.
+The two trace hypotheses in Theorem~\ref{sq:main} are automatic.
+In particular, for $t$ an even rational number in the local ring
+$\mathbb Z_{(2)}$, clearing odd denominators in $R_B(t)$ gives
+an integral lift in Eto's problem, with the asserted value for
+all four classes of functionals in that problem.
+\end{corollary}
+
+For nonzero $t\in2\mathbb Z_{(2)}$, the reduced denominator
+of $1/t$ is even. For $t=0$ the proof below applies with every
+grid crossing equal to $PB$.
+
+For example, let $D$ be diagonal with rational entries $b_{ij}$
+satisfying $b_{ij}b_{ji}=1$. Then $B=PD$ satisfies the braid
+relations, since on a triple the two words acquire the same
+three scalar factors. For an odd cycle, the fixed basis words are
+constant and the factor $b_{ii}^{r-1}$ is one. Thus the theorem
+applies to $D+tP$. Taking every $b_{ij}$ equal to one and $t=2$
+gives in particular
+\[
+  U_{ii'jj'}=\delta_{ii'}\delta_{jj'}+2\delta_{ij'}\delta_{ji'} .
+\]
+All three two-against-two flattenings of this tensor are
+invertible. Up to row and column permutations they have the
+forms $I+2P$, $I+2\Omega$ and $2I+\Omega$, where
+$\Omega=\sum_{i,j}E_{ij}\otimes E_{ij}$ has eigenvalues $d,0$.
+Under a product of four local square matrices, each flattening
+determinant is multiplied by the same factor, the $d$th power
+of the product of the four determinants. Thus a degeneration
+in this format retaining one invertible flattening retains all
+three. A tensor supported on the two diagonal wires has
+horizontal-against-vertical rank at most $d$. This excludes a
+reduction of the example by degeneration to the full-support
+diagonal family of \cite[Theorem~7.8]{sqEto}.
+
+For an arithmetic formulation covering both braid relations,
+let $v$ be any rational unit at two and suppose $B$ satisfies
+the braid relation, $B\equiv P\bmod 2$, and
+\[
+                     B^2=I+(v-v^{-1})B.
+\]
+Then every $t\in2\mathbb Z_{(2)}$ gives
+$F_\square(P(B+tI))=4\log d$. For $v=\pm1$ this is
+Corollary~\ref{sq:integral}. Theorem~\ref{sq:hecke-main} proves
+it for all other $v$ and gives the multiplicative analogue
+of the grid statement. Theorem~\ref{sq:rll-test} replaces the
+grid by a rational family of local matrices acting on an
+arbitrary vertical register.
+
+We use the strip inequalities to construct a functional that
+is multiplicative on commuting classes. On rectangular
+evaluation modules its values satisfy a $T$-system. The main
+point of Proposition~\ref{sq:rigidity} is that the estimates
+in both unbounded directions of the hook determine all the
+values, despite the free spectral shift. On the boundary of
+the hook a one-term product formula leaves an extra degree
+of freedom. We remove it by continuing the boundary families
+to negative indices. For the Yangian the continuation uses
+induced modules. For Hecke operators we use two-adic limits
+of weighted traces and a descent argument. We then transfer
+the result from one ordered basis model to every braid
+operator in the theorem by bounding the ranks of intertwiners
+along the boundary of a large grid.
+
+\subsection{The scope of the composition-factor inequalities}
+
+The same crossing $I+2P$ gives a precise test of how much this
+argument needs. Consider the auxiliary crossings
+$W_s=I-P/s$ with $s\in-\tfrac12+\mathbb Z$. Take one
+representative of each of some prescribed residues of
+$s+\tfrac12$ modulo $d$, including zero. Close under finite
+products, direct sums, subquotients and both iterated
+horizontal dualities, allowing every one-dimensional
+horizontal factor. Theorem~\ref{sq:shift-threshold} shows
+that the resulting composition-factor inequalities force
+equality for $I+2P$ precisely when at least $d-1$ residues
+are present. For $d=3$, adjoining $I-2P$ to $I+2P$
+already suffices. Allowing a partial transpose by itself,
+in addition to the dualities, reduces the minimum number of
+starting residues to $\lfloor d/2\rfloor$ by
+Corollary~\ref{sq:extra-transposition}. The proof recovers a Yangian character
+from a matrix at one spectral point and assigns degrees
+to its variables using the missing edges of a cycle.
+
+The general finite certificates are defined in
+Section~\ref{sq:entropy}. Their exact optimization follows
+by linear programming duality. Section~\ref{sq:delay} gives
+a different obstruction, valid on a Zariski dense set of
+lifts. A second prime forces horizontal dimensions of
+composition factors to grow exponentially whenever all
+auxiliary crossings have invertible reduction there.
+Neither obstruction supplies a preflat with a deficit.
+
+\section{Strip comparisons and a multiplicative functional}
+\label{sq:strip}
+
+Let $V$ be a fixed vertical space of dimension $v$, and let
+$X\in\mathrm{GL}(K\otimes V)$ be a rational crossing with arbitrary
+horizontal space $K$. Write $X_{ij}\in\mathrm{End}(K)$ for its
+vertical matrix entries. A horizontal subobject is a subspace of
+$K$ stable under all the $X_{ij}$. On this subspace and its
+quotient the induced crossings are invertible by finite
+dimensionality. Set
+\[
+ (XY)_{ij}=\sum_\ell X_{i\ell}\otimes Y_{\ell j}
+\]
+for crossings with distinct horizontal spaces and common vertical
+space. The product uses $Y$ first. It is associative and exact
+in both variables. It therefore gives a multiplication on the
+Grothendieck group $\mathcal R_V$ of these objects. The unit is
+the vertical identity with a one-dimensional horizontal space.
+All horizontal modules have finite length as modules over the
+free algebra generated by the vertical matrix entries. The
+simple classes thus form an additive basis of $\mathcal R_V$.
+
+\subsection{The strip functional}
+
+We recall the strip argument of \cite[Sections~3--5]{sqLan}
+with arbitrary $v$ and either orientation of the vertical axis.
+It applies to the preflat laws of \cite[Definition~3.2]{sqEto}
+and simultaneous translation invariance. A wire of dimension
+$D$ over any segment of length $l$ costs $l\log D$ by comparing
+large powers with the bracketing powers of a binary wire.
+Independent tensor products have additive values.
+A tensor supported at one site has value zero if nonzero,
+since it restricts to and from a scalar. Moving one leg of
+dimension $D$ from $x$ to $y$ costs at most $\|x-y\|\log D$
+by contracting it with an additional wire. This comparison in
+both directions also gives continuity in the positions. At coincident
+legs all linear maps are local after grouping. For the tensor obtained by
+applying a Laurent-polynomial family of local maps, the first
+nonzero coefficient has value at most the input value. Indeed, after clearing
+negative powers, in $N$ copies its $N$th tensor power is a
+coefficient of degree $O(N)$ extractable by interpolation from
+$O(N)$ evaluations. Wires from one site to all other sites
+distribute a common evaluation index at cost $O(\log N)$.
+This implements the linear combination by local maps and gives
+the claim after division by $N$.
+
+\begin{lemma}\label{sq:strip-lemma}
+There is a function $w$ on isomorphism classes of crossings
+with fixed $V$, with values in $[0,\dim K]$ on $K\otimes V$,
+such that $w(\mathbf1)=1$ and
+\[
+ w(X)\ge w(X')+w(X''),\qquad
+ w(XY)\le w(X)w(Y)
+\]
+for a subobject $X'$ and quotient $X''$. If $w(X)=\dim K$,
+then for every $g\ge1$ and $h>0$ the strip of $g$ columns of $X$
+has value $2g\log\dim K+2gh\log v$. Its horizontal ends are
+$(0,0),(2g,0)$ and the vertical ends of column $j$ are
+$(2j-1,\pm h)$. The same statements hold when the vertical
+orientation is reversed throughout the construction.
+\end{lemma}
+
+\begin{proof}
+Let $f_g(X,h)$ denote the strip value, and put
+\[
+ w_h(X)=\exp\left(\inf_{g\ge1}\frac{f_g(X,h)}{2g}-h\log v\right),
+ \qquad w(X)=\lim_{h\to\infty}w_h(X).
+\]
+Concatenating strips by translating the second one and
+contracting the common horizontal ends gives subadditivity in
+$g$, so the infimum is the limit as $g\to\infty$.
+Extending the vertical wires shows that $w_h$ is nonincreasing.
+Creating the four legs at each column center gives the dimension
+bound. For the unit the strip consists of vertical wires alone.
+The infimum formula and these bounds give the last assertion.
+A horizontal change of basis cancels at all internal joins.
+
+For the product, stack a strip of $X$ above a strip of $Y$,
+both of half-height $h$. Group the two pairs of horizontal
+endpoints at the middle height, moving them at a total cost of
+$2h(\log\dim K_X+\log\dim K_Y)$. The result is the strip of
+$XY$ of half-height $2h$. Divide by $2g$, then take $g$ and
+$h$ to infinity in that order. This proves submultiplicativity.
+
+For the other comparison, conjugating a block upper triangular
+crossing by $\operatorname{diag}(tI,I)$ and taking the leading
+coefficient on the whole strip isolates its two diagonal strips.
+Only the two horizontal endpoints $A,B$ carry the resulting
+common branch label. We use the copying construction of
+\cite[Proposition~5.2]{sqEUC} in its two-endpoint version
+\cite[Lemma~3.1]{sqLan}. A common label of size $M$
+at $A,B$ can be copied to any site $z$ for at most
+\[
+                     (|A-z|+|B-z|-|A-B|)\log M .
+\]
+For labels $i$ from $0$ to $M-1$, send two wires of size $2M-1$
+from $z$. At $z$ retain the pairs $x=s+u$, $y=s-u$ with
+$0\le s,u<M$ and output $s$. At the two endpoints retain
+the old data and output $x-i,i-y$, respectively, when in range.
+The exponent
+\[
+          (x+y-2i)^2
+         =2xy+(x^2-4ix+2i^2)+(y^2-4iy+2i^2)
+\]
+is a sum of three local exponents. Its constant term imposes
+$s=i$ and leaves the free extra wire with label $u$. Applying
+this construction after combining labels in many copies removes
+the factor two in the alphabet size. The total excess length
+for copying to every vertical endpoint of the strip is
+$O_h(\log(g+1))$ by $\sqrt{x^2+h^2}-x\le h^2/(2x)$.
+
+In $N$ copies select at both horizontal ends the branch words
+with $k$ occurrences of $X'$ and retain their common label of
+size $\binom Nk$. Copy the label to the vertical endpoints.
+Each site can now sort the factors into the same order using
+that word. Erasing the vertical labels leaves $k$ copies of the
+first strip, $N-k$ copies of the second and an independent
+horizontal wire carrying the word. Put $k/N\to t$ as $N\to\infty$
+and send $g\to\infty$ at fixed $h$. The wire contributes the
+binary entropy $H(t)$ after division by $2gN$, and its copying
+cost tends to zero. Hence
+\[
+ \log w_h(X)\ge t\log w_h(X')+(1-t)\log w_h(X'')+H(t).
+\]
+Maximizing and then sending $h\to\infty$ proves the assertion.
+The geometric constructions work with the opposite ordering of
+heights when the vertical orientation is reversed.
+\end{proof}
+
+\subsection{Multiplicativity on commuting classes}
+
+For $X$ define $\nu(X)$ as the sum of the strip values of its
+simple composition factors, with multiplicity. Then
+\[
+   0\le \nu(X)\le w(X)\le\dim K_X,\qquad
+   \nu(XY)\le\nu(X)\nu(Y).
+\]
+For the second inequality, exactness reduces to two simple
+objects and then Lemma~\ref{sq:strip-lemma} applies. In particular
+$\nu$ defines an additive function on $\mathcal R_V$.
+
+\begin{proposition}\label{sq:character}
+For any set $\mathcal S$ of crossings whose classes commute
+pairwise in $\mathcal R_V$, there is an additive function
+$f:\mathcal R_V\to\mathbb R$ with $f(\mathbf1)=1$ such that
+for all objects $X,Y$ and $S\in\mathcal S$,
+\[
+   0\le f(X)\le\nu(X),\qquad
+   f(XY)\le f(X)\nu(Y),\qquad
+   f(SX)=f(S)f(X).
+\]
+If $(X^{-1})^{t_K}$ is invertible, where $t_K$ transposes only
+horizontal indices, then $f(X)\ge1/\dim K_X$.
+\end{proposition}
+\begin{proof}
+Take the set of additive $f$ satisfying $f(\mathbf1)=1$,
+$f(X)\ge0$ and $f(XY)\le f(X)\nu(Y)$. It contains $\nu$.
+Setting $X=\mathbf1$ bounds every coordinate and makes this
+a compact convex set in the product topology on the simple
+coordinates. For each $S$ the map
+\[
+                f\longmapsto
+       \frac{f((\mathbf1+S)\,\cdot\,)}{1+f(S)}
+\]
+is a continuous self-map. By the Schauder--Tychonoff theorem
+it has a fixed point, precisely a solution of the multiplicativity
+condition for $S$. Fixing the value of $f(S)$ at that point
+gives a nonempty compact convex subset determined by linear
+eigenvector equations. It is invariant under every remaining
+map because the classes commute. Induction handles every finite
+subfamily, and compactness gives all conditions simultaneously.
+
+For the last assertion put $Y=(X^{-1})^{t_K}$ on $K^*\otimes V$.
+The canonical line in $K\otimes K^*$ gives a unit subobject of
+$XY$. Indeed in horizontal blocks the relevant sum is
+$\sum_i X_{ai}(X^{-1})_{ib}=\delta_{ab} I_V$.
+Thus $1\le f(XY)\le f(X)\dim K$.
+\end{proof}
+
+In particular any object with $f(X)=\dim K_X$ has $w(X)=\dim K_X$,
+as does every horizontal subquotient, by additivity and the upper
+bound. The same holds for products of such objects in
+$\mathcal S$.
+
+\section{A bidirectional change of register}
+\label{sq:bidirectional}
+
+The strip argument of Lanqing \cite{sqLan} extends to a
+two-dimensional register
+on only one axis. Simply restricting that axis to two symbols loses
+part of its projected displacement. We retain this displacement by
+placing two auxiliary wires at each endpoint. They change the register
+size by the ratio \(q/2\) even when \(q\) is odd. The resulting
+gate need not be the identity modulo two. A six-step calculation
+over \(\mathbb F_2\) suffices for the binary argument.
+
+The horizontal input and output are at
+\(-x,x\), and the vertical input and output at \(-y,y\), where
+\(x,y\) are nonzero vectors in the plane. Write \(F_{x,y}(T)\)
+for the value of the resulting four-leg tensor. Throughout the
+section \(F\) is a translation-invariant rational preflat.
+Suppose that the matrix of \(T\) on
+\(\mathbb Q^q\otimes\mathbb Q^d\) has entries in
+\(\mathbb Z_{(2)}\) and is the identity modulo two.
+
+\begin{theorem}\label{thm:oblique-binary}
+Let \(q,d\ge2\), \(k=q/2\), and put
+\[
+ a=\frac{2}{d(d+\sqrt{d^2-4})},\qquad u=1-a.
+\]
+For both signs one has
+\[
+ \frac12 F_{x,y}(T)
+ \ \ge\ (a\log q+u\log2)\|x\|
+       +\|y\log d\ \pm\ u x\log k\|.
+\]
+One may also interchange the two alphabets and their displacements.
+In particular, for \(d=q\) and two perpendicular unit vectors,
+\begin{equation}\label{eq:binary-oblique-main}
+ F_{x,y}(T)\ \ge\
+ 2\left(a\log q+u\log2+
+             \sqrt{\log^2 q+u^2\log^2(q/2)}\right).
+\end{equation}
+\end{theorem}
+
+\subsection{One binary alphabet}
+
+We give the details of the change of dimensions and placement in
+Lanqing's strip argument. It gives
+\begin{equation}\label{eq:binary-arbitrary}
+ F_{x,y}(B)=2\|x\|\log2+2\|y\|\log D
+\end{equation}
+for every crossing \(B\) on \(\mathbb Q^2\otimes\mathbb Q^D\)
+with \(D\ge1\), provided that all positive and negative iterates of
+\[
+ \mathcal D(B)=(B^{-1})^{t_H}
+\]
+exist and are invertible. Here \(t_H\) transposes just the
+horizontal indices. Positive iterates of this operation
+characterize the existence of Hopf algebra models in
+\cite[Theorem~1.1]{sqBan}. For the Grothendieck rings
+generated by iterated duals in the universal setting, see
+\cite[Theorem~1.4]{sqChir}.
+
+Use Lemma~\ref{sq:strip-lemma} with horizontal endpoints
+\(0,2gx\) and vertical endpoints \((2j-1)x\pm hy\).
+If \(f_g(h)\) is the value of this strip for a crossing \(R\)
+on an arbitrary horizontal space and vertical space of dimension
+\(D\), set
+\[
+ w_h(R)=\exp\left(\lim_{g\to\infty}
+       \frac{f_g(h)-2gh\|y\|\log D}{2g\|x\|}\right),
+ \qquad w(R)=\lim_{h\to\infty}w_h(R).
+\]
+The strip comparisons still hold. Indeed, the total cost per unit
+logarithmic label size for copying to every endpoint is
+\(O_{x,y,h}(\log(g+1))\). For fixed \(z\) and unit \(e=x/\|x\|\),
+the expansion \(\|te+z\|=t+e\cdot z+O_z(1/t)\) for \(t\ge1\)
+shows that the linear terms from the two ends cancel at each site.
+The cost of grouping horizontal ends after stacking remains bounded
+independently of \(g\). Thus \(w\) is superadditive for a subobject
+and its quotient, and submultiplicative for ordered products.
+The unit has value one, and \(w(R)\) is bounded above by the
+horizontal dimension.
+
+On the binary horizontal space set
+\[
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},
+ \qquad D_H(B)=(J\otimes I)(B^{-1})^{t_H}(J^{-1}\otimes I).
+\]
+Conjugation by \(J\) commutes with \(\mathcal D\), since
+\(J^{-t}=J\). Hence the orbit \(B_i=D_H^i(B)\) exists and is
+invertible for every integer \(i\). Contracting the horizontal outputs of
+\(B_{i+1}B_i\) against \(J\) gives \(J\) on the inputs times
+the vertical identity. In horizontal blocks the identity reads
+\[
+ \sum_{c,d} J_{cd}(B_{i+1})_{db}(B_i)_{ca}
+  =-\sum_{c,t}(J^{-1})_{tb}(B_i^{-1})_{tc}(B_i)_{ca}
+  =J_{ab} I_D .
+\]
+From index \(-m\), stack \(j\) successive gates, and restrict to
+the common kernel of adjacent contractions, the symmetric horizontal
+tensors of degree \(j\). Denote the strip value \(w\) there by \(z_j\).
+After appending the next row, contraction of the last two factors
+has kernel the symmetric tensors of degree \(j+1\) and image the
+symmetric tensors of degree \(j-1\), by the dimensions
+\(2(j+1)-(j+2)=j\). The induced gate on the image is the previous
+stack with the last pair removed. Hence
+\[
+ z_0=1,\quad z_j\ge0,\qquad
+ z_{j-1}+z_{j+1}\le w(B_{-m+j})z_j\le2z_j .
+\]
+Nonnegative concave sequences on the half-line are nondecreasing.
+In particular \(z_m\ge1\), and
+\(z_m-z_{m-1}\le (z_m-z_0)/m\). Taking \(j=m\) gives
+\(w(B)\ge2-1/m\). Letting \(m\to\infty\) and using \(w\le w_1\)
+and the one-column upper bound for \(w_1\) proves
+\eqref{eq:binary-arbitrary}. 
+
+\subsection{A change of register in odd dimension}
+
+We use the following elementary matrix construction. For each
+\(q\ge2\), choose maps
+\[
+ P:\mathbb Q^2\otimes\mathbb Q^q\longrightarrow
+               \mathbb Q^q\otimes\mathbb Q^2,\qquad
+ Q:\mathbb Q^q\otimes\mathbb Q^2\longrightarrow
+               \mathbb Q^2\otimes\mathbb Q^q .
+\]
+Connect the \(q\)-dimensional output of \(P\) to the corresponding
+input of \(Q\). The other registers are independent. The resulting
+matrix \(W\) has entries
+\[
+ W_{(b,u,t),(a,s,z)}
+       =\sum_{j=0}^{q-1}P_{(j,u),(a,s)}Q_{(b,t),(j,z)} .
+\]
+Here \(a,b,u,z\) are binary, \(s,t\) have \(q\) symbols, and
+\(a,b\) denote the horizontal input and output.
+We claim that \(P,Q\) can be chosen integral so that after
+permutations of the vertical input and output bases the matrix
+\(W\) has an invertible two-sided \(\mathcal D\)-orbit modulo two.
+
+Split the \(q\) symbols into pairs and, when \(q\) is odd, one
+triple. Both \(P\) and \(Q\) preserve the choice of block of their
+\(q\)-valued register. On each pair take the identity in the two
+binary coordinates, feeding the original horizontal bit through the
+middle register. This gives the identity on the three resulting bits.
+Different blocks give a direct sum on the vertical space after
+regrouping the bases. Inversion and \(t_H\) preserve these direct sums.
+
+For the triple we index rows and columns from zero in lexicographic
+order. Each decimal integer in the lists below encodes one row of
+a binary matrix. Column zero is its least significant bit.
+\[
+ P=(1,20,16,3,35,8),\qquad Q=(1,9,6,32,4,24).
+\]
+The following six matrices \(W_i\) are specified by their twelve
+hexadecimal row masks in the same convention.
+\begin{center}
+\small
+\begin{tabular}{c@{\quad}l}
+\(i\)&\textnormal{Row masks}\\ \hline
+0&\texttt{001 201 102 110 11a 225 80a 100 605 080 005 04a}\\
+1&\texttt{601 004 001 0dc 0c8 623 800 202 090 002 502 050}\\
+2&\texttt{684 680 142 010 15a 021 800 108 480 2a4 280 048}\\
+3&\texttt{723 084 703 09c 088 003 818 522 080 100 400 058}\\
+4&\texttt{2a5 005 002 910 01a 285 81a 11a 204 604 404 040}\\
+5&\texttt{002 884 400 01c 008 421 81c 600 09c 603 303 040}
+\end{tabular}
+\end{center}
+Direct multiplication in \(\mathbb F_2\) gives
+\[
+ W=W_0,\qquad W_i(W_{i+1})^{t_H}=I_{12}
+                 \quad(i\in\mathbb Z/6\mathbb Z).
+\]
+This proves the claim. The accompanying program \texttt{check-bidirectional.py} checks these identities by binary matrix multiplication.
+
+\subsection{Transport in opposite directions}
+
+For a unit vector \(v\) and a crossing \(C\) of dimensions \(q,r\)
+write
+\[
+ E(C)=\lim_{R\to\infty}
+        \left(\tfrac12 F_{x,Rv}(C)-R\log r\right).
+\]
+The expression decreases by transport. Every lift of the identity
+satisfies the following lower bound, independent of \(r\).
+\begin{equation}\label{eq:binary-floor}
+ E(C)\ge L:=\|x\|\log2+(v\cdot x)\log(q/2) .
+\end{equation}
+To see this, add a \(q\)-wire from \(-Rv\) to \(-x\) and a
+binary wire from \(-x\) to \(Rv\). At the other horizontal endpoint
+add a binary wire from \(-Rv\) to \(x\) and a \(q\)-wire from
+\(x\) to \(Rv\). Apply \(P\) at \(-x\) and \(Q\) at \(x\),
+using the original horizontal input and output of \(C\) as the two
+ends of the middle register in the preceding construction.
+More explicitly, if \(\xi,\eta\) index the original vertical
+input and output, the resulting tensor has coefficients
+\[
+ B_{(b,u,t,\eta),(a,s,z,\xi)}
+    =\sum_{j,j'} Q_{(b,t),(j',z)}
+         C_{(j',\eta),(j,\xi)} P_{(j,u),(a,s)} .
+\]
+The two free binary legs stay at \(-x,x\). The two remote legs
+now have dimension \(2qr\) each. After the vertical basis
+permutations, \(B\) reduces to \(W\otimes I_r\).
+Inversion commutes with reduction whenever the reduced determinant
+is nonzero. The six-step calculation therefore supplies the entire
+two-sided orbit over \(\mathbb Q\), including the negative iterates
+obtained by inverting after partial transpose.
+By \eqref{eq:binary-arbitrary} and the costs of the four wires,
+\[
+ \tfrac12 F_{x,Rv}(C)
+ \ge \|x\|\log2+R\log(2qr)
+       -\|Rv-x\|\log q-\|Rv+x\|\log2 .
+\]
+The two linear terms of opposite sign in the distance expansions
+give \eqref{eq:binary-floor}. The difference \(\log q-\log2\)
+is obtained without requiring an alphabet of size \(q/2\).
+
+\subsection{The adjacent-pair recurrence}
+
+We recall Nilsson's quotient construction \cite{sqNil} to check that
+\eqref{eq:binary-floor} holds at every depth. Let \(T_1=T\),
+\(T_{j+1}=(T_j^{-1})^{t_V}\), where \(t_V\) transposes the vertical
+indices. Each gate still reduces to the identity.
+Compose the first \(m\) of these matrices in the order
+\(T_1\cdots T_m\) on a common horizontal factor and separate
+vertical factors, so the rightmost gate acts first.
+An adjacent vertical pair in the state
+\(\omega=\sum_i e_i\otimes e_i\) is unchanged and induces the
+horizontal identity, by \(T_jT_j^{-1}=I\).
+Quotient the vertical space by all insertions of \(\omega\)
+in adjacent positions. Let \(U_m\) be the induced gate, of
+vertical dimension \(r_m\), with \(U_0\) the horizontal identity.
+
+The quotient has an integral basis. Reverse the alphabet in
+alternate slots. Its relations now replace the two letters
+\(0,d-1\) by the negative sum of pairs \(i,d-1-i\) with \(i>0\).
+This increases lexicographic order and distinct possible
+replacements are disjoint, so the resulting normal form is unique
+by descending induction. The irreducible words avoiding \(0,d-1\)
+form a basis. In particular \(U_m\) still reduces to the identity.
+Counting these words gives
+\[
+ r_0=1,\quad r_1=d,\qquad d r_m=r_{m-1}+r_{m+1}.
+\]
+The product formed by appending \(T_{m+1}\) on the
+right of \(U_m\) is block upper triangular on the vertical
+space, with diagonal blocks \(U_{m-1}\) and \(U_{m+1}\).
+Indeed, the kernel of the last quotient is spanned by the
+insertions of \(\omega\) in the last two slots. It is an image
+of the length \(m-1\) quotient, of the same dimension \(r_{m-1}\),
+and the pair cancels on this image.
+
+Put \(e_m=E(U_m)\). At the horizontal input the new gate can be
+implemented by two \(d\)-wires to the remote vertical terminals,
+at a cost above the added vertical allowance of at most
+\[
+  (\|Rv-x\|+\|Rv+x\|-2R)\log d=o(1).
+\]
+Degenerate to the diagonal blocks. This time the shared word
+in \(N\) copies is at the vertical terminals. Choose its type in
+proportions \(r_{m-1}:r_{m+1}\) and copy it to both horizontal
+terminals. The cost per copy is \(o(1)\) as \(R\to\infty\),
+by the same excess-length formula. Sorting produces an independent
+vertical wire. As \(N\to\infty\) at fixed \(R,m\), its entropy
+per copy is exactly the difference between \(\log(d r_m)\)
+and the weighted mean of the two logarithmic block dimensions.
+Subtracting the vertical allowances and then sending \(R\to\infty\)
+gives Nilsson's inequality
+\[
+ d r_m e_m\ge r_{m-1}e_{m-1}+r_{m+1}e_{m+1}.
+\]
+Now \(h_m=r_m(e_m-L)\ge0\) by \eqref{eq:binary-floor}, and
+\(d h_m\ge h_{m-1}+h_{m+1}\).
+Write \(\rho=da\), so \(\rho(d-\rho)=1\).
+If \(h_1-\rho h_0<0\), then \(h_{m+1}-\rho h_m\) is bounded
+above by the same negative number by induction, since
+\(d-\rho\ge1\). This contradicts nonnegativity.
+Thus \(e_1\ge a e_0+uL\), where \(e_0=\|x\|\log q\).
+Finally
+\[
+ \tfrac12 F_{x,y}(T)\ge e_1+(v\cdot y)\log d
+\]
+by moving the vertical terminals to \(\pm Rv\).
+Maximizing over \(v\) proves the plus sign. Exchanging just
+the horizontal input and output preserves identity reduction
+and gives the other sign. This proves Theorem~\ref{thm:oblique-binary}.
+
+\subsection{Comparison with the oblique bound}
+
+For \(d=q\) let \(\ell=\log q\) and \(b=\log(q/2)\).
+Nilsson's bound \cite{sqNil} on the unit square is
+\(2(a+\sqrt{1+u^2})\ell\).
+The improvement in \eqref{eq:binary-oblique-main} equals
+\[
+ 2\left(u\log2+\sqrt{\ell^2+u^2 b^2}-\ell\sqrt{1+u^2}\right)
+ =(2-\sqrt2)\log2+o(1).
+\]
+In fact the improvement strictly exceeds
+\((2-\sqrt2)\log2\) in every finite dimension. For \(q\ge3\)
+we have \(4/5<u<1\). The derivative of
+\(s\mapsto\sqrt{\ell^2+u^2s^2}\) on \([0,\ell]\) is at most
+\(u^2/\sqrt{1+u^2}\). Since \(\ell-b=\log2\), the improvement
+is at least \(2(u-u^2/\sqrt{1+u^2})\log2\).
+The expression in parentheses is decreasing on \([4/5,1]\),
+as is seen by squaring the derivative comparison, which reduces to
+\(u^4+u^2>1\). At \(q=2\) the improvement is
+\((3-\sqrt5)\log2\).
+
+\subsection{Several vertical terminals}
+
+Let the two horizontal terminals of a tensor be \(A,B\), of
+dimension \(q\ge2\) each. Allow any finite list of vertical input
+and output terminals \(C_i,D_i\), the two members of the \(i\)-th
+pair having dimension \(d_i\). Suppose that, after merging the
+vertical inputs and merging the vertical outputs, the resulting gate
+reduces to the identity modulo two in suitable rational vertical bases.
+Put
+\[
+ X=B-A,\qquad Y=\sum_i (D_i-C_i)\log d_i,\qquad
+ d=\prod_i d_i\ge2,
+ \quad a=\frac{2}{d(d+\sqrt{d^2-4})}.
+\]
+Then for either sign,
+\[
+ F(T)\ \ge\
+ \big(a\log q+(1-a)\log2\big)\|X\|
+ +\|Y\pm (1-a)X\log(q/2)\|.
+\]
+Indeed, center the horizontal pair at the origin. For a unit vector
+\(v\), send the vertical inputs to \(-Rv\) and the outputs to \(Rv\).
+The total cost is \(2R\log d-v\cdot Y+o(1)\).
+The estimate for \(e_1\) in the proof of
+Theorem~\ref{thm:oblique-binary} applies to the merged gate.
+Subtracting the transport cost and maximizing over \(v\)
+gives the assertion. Coincident horizontal terminals follow
+by continuity under transport.
+
+In particular consider a strip with \(g\) columns, each reducing
+to the identity on registers of dimensions \(q,D\). The gates
+in different columns may differ. Write \(v=y/\|y\|\).
+Take \(X=2gx\) and \(Y=2ghy\log D\) above, and bound
+the norm by its projection onto \(v\). Since
+\(\|x\|\ge|v\cdot x|\), this gives
+\[
+ \frac{f_g(h)}{2g}-h\|y\|\log D
+ \ge \|x\|\log2+|v\cdot x|\log(q/2).
+\]
+The remote limit is taken separately for every fixed \(g,h\).
+Consequently, in the case of identical columns,
+\[
+ w(T)\ge 2(q/2)^{|v\cdot x|/\|x\|}.
+\]
+For a single binary horizontal register the multi-terminal
+estimate \(F(T)\ge\|X\|\log2+\|Y\|\) only needs the merged gate
+to have an invertible two-sided partial-dual orbit.
+
+\section{Growth and finite certificates}
+\subsection{A growth obstruction for arbitrary crossings}
+\label{sq:growth}
+
+The strip inequalities impose a constraint on every crossing,
+including those with no braid relation. For an invertible
+crossing $X$ on $K\otimes V$ write $d=\dim K$, $v=\dim V$ and
+\[
+             \Delta(X)=2\log(dv)-F_\square(X).
+\]
+For any crossing $Z$ on $L\otimes V$ let $\ell(Z)$ be its
+horizontal composition length. Write $\mathcal A(Z)$ for the
+unital subalgebra of $\mathrm{End}(L)$ generated by its vertical
+matrix entries.
+
+\begin{proposition}\label{sq:growth-criterion}
+Let $Z=Y_0XY_1\cdots XY_n$ with $n$ occurrences of $X$
+and arbitrary invertible crossings $Y_i$ on the same vertical
+space. Then
+\[
+   \dim\mathcal A(Z)\ \ge\
+   \max_{S\ \mathrm{simple\ factor\ of}\ Z} \dim S\
+        \ge\ \frac{\dim L}{\ell(Z)}\
+        \ge\ \exp\big(n\Delta(X)/2\big).
+\]
+In particular it suffices for the square test to find such
+words with $\log\dim\mathcal A(Z)=o(n)$ along an unbounded
+sequence of $n$. The horizontal dimensions of the $Y_i$ may
+depend arbitrarily on $n$.
+\end{proposition}
+
+\begin{proof}
+In Lemma~\ref{sq:strip-lemma}, every strip satisfies
+$f_g(X,h)\ge2gh\log v$. Move the left and bottom legs to
+$(0,-R)$ and the right and top legs to $(0,R)$. For fixed
+$g,h$ the cost is $2R\log d+2g(R-h)\log v+o(1)$ as
+$R\to\infty$. The grouped map is invertible since it is
+a product of invertible maps. Its value is therefore
+$2R\log(dv^g)$. This proves the bound, hence $w(X)\ge1$.
+Applying this to all simple factors of $Z$ gives
+\[
+ \ell(Z)\le\nu(Z)
+        \le w(X)^n\prod_i\dim Y_i
+        \le \exp\big(-n\Delta(X)/2\big)\dim L.
+\]
+The last comparison uses the single column at $h=1$ in the
+definition of $w$. Every simple factor is generated by one
+vector over $\mathcal A(Z)$, which gives the other bounds.
+\end{proof}
+
+\begin{corollary}\label{sq:centralizer}
+Suppose a rational operator $S$ on $K^{\otimes2}$ commutes
+with every vertical matrix entry of $X^2$ and reduces to
+the ordinary flip at some prime. Then $\Delta(X)=0$.
+\end{corollary}
+\begin{proof}
+All vertical entries of $X^n$ commute with $S$ on every
+adjacent pair. The dimension of this simultaneous commutant
+over $\mathbb Q$ is at most the dimension after reduction,
+by the rank inequality for a linear system. The reduced
+commutant has dimension $\binom{n+d^2-1}{d^2-1}$, by the
+histogram argument of Lemma~\ref{sq:mpo}. Apply
+Proposition~\ref{sq:growth-criterion}.
+\end{proof}
+
+No equation among the adjacent copies of $S$ is required.
+For example, any rational braid operator $B$ reducing to a
+flip satisfies the criterion for $X=PB$, by the braid
+relation. This includes braid operators with no prescribed
+quadratic equation.
+
+\subsection{Finite certificates from composition factors}
+\label{sq:entropy}
+
+Here we isolate precisely the information supplied by the
+additive and submultiplicative inequalities on composition
+factors. The resulting test applies without commutativity
+or an assumed braid operator.
+
+Fix the vertical register. Let $I$ index the simple horizontal
+classes, write $d_i$ for their dimensions and $[X:i]$ for
+a multiplicity. For a nonzero crossing $X$ set
+\[
+       p_X(i)=\frac{d_i[X:i]}{\dim X},\qquad p_{ab}=p_{S_a S_b},
+\]
+where $S_i$ represents class $i$. These are probability
+distributions of finite support. For two such distributions
+let
+\[
+       D(q\Vert p)=\sum_{i:q_i>0}q_i\log(q_i/p_i),
+             \qquad\operatorname{supp}q\subseteq\operatorname{supp}p .
+\]
+All choices below obey this support condition.
+
+Start with a probability vector $\alpha$ on the factors of
+$X$. Choose finitely many ordered pairs $(a,b)$ of simple
+classes. To each pair assign an amount $r_{ab}\ge0$ and a
+probability vector $q_{ab}$ on the factors of $S_a S_b$.
+Write
+\[
+   \rho_i=\alpha_i+
+          \sum_{a,b}r_{ab}\big(q_{ab}(i)-\mathbf1_{i=a}
+                                          -\mathbf1_{i=b}\big).
+\]
+The corresponding number is
+\begin{equation}\label{sq:certificate}
+ C=D(\alpha\Vert p_X)+
+          \sum_{a,b}r_{ab}D(q_{ab}\Vert p_{ab})+
+          \sum_i\max(\rho_i,0)\log d_i.
+\end{equation}
+A zero-cost replacement takes $q_{ab}=p_{ab}$ and consumes
+one unit of each input class per unit of $r_{ab}$. Surplus
+classes of dimension one incur no final cost.
+
+\begin{theorem}\label{sq:entropy-criterion}
+Let $\mathscr W$ consist of additive functions $W$ on the
+horizontal Grothendieck group with $1\le W(S_i)\le d_i$
+and $W(YZ)\le W(Y)W(Z)$ for all crossings. Then
+\[
+ \frac{\Delta(X)}2\ \le\
+       \max_{W\in\mathscr W}\log\frac{\dim X}{W(X)}
+           \ =\ \inf C .
+\]
+The infimum is over the finite data above. Rational choices of
+all amounts and probabilities suffice. Thus the inequalities
+defining $\mathscr W$ force full dimension on $X$ exactly when
+there are finite choices with $C$ arbitrarily small.
+\end{theorem}
+
+\begin{proof}
+The strip function $\nu$ belongs to $\mathscr W$ by
+Proposition~\ref{sq:growth-criterion} and its proof.
+The single-column bound gives $\nu(X)\le
+(\dim X)\exp(-\Delta(X)/2)$, proving the first inequality.
+
+Set $u_i=\log(d_i/W(S_i))$. The allowed values of $u_i$
+lie in $[0,\log d_i]$. By additivity it suffices to impose
+submultiplicativity on pairs of simples. In these coordinates
+the conditions become
+\[
+ u_a+u_b\ \le\ -\log\sum_i p_{ab}(i)e^{-u_i}.
+\]
+For any $p$ the expression on the right with that distribution
+is the minimum over $q$ of $\sum_i q_i u_i+D(q\Vert p)$.
+Indeed the difference is the relative entropy with respect
+to the distribution proportional to $p_i e^{-u_i}$. The
+objective is the same expression with $p_X$.
+
+It follows that the maximum is the largest $y$ subject to
+the coordinate bounds and all the linear inequalities
+\begin{align*}
+ y-\sum_i\alpha_i u_i &\le D(\alpha\Vert p_X),\\
+ u_a+u_b-\sum_iq_i u_i &\le D(q\Vert p_{ab}).
+\end{align*}
+One may take $0\le y\le\log\dim X$, since zero is feasible
+and the inequality for $\alpha=p_X$ gives the upper bound.
+The product of all the resulting closed intervals is compact.
+Consequently the optimum equals the infimum of the optima
+for finite subsystems containing $\alpha=p_X$. Indeed if
+every finite subsystem allowed $y\ge c$, compactness would
+give a simultaneous solution with $y\ge c$.
+
+In each finite subsystem keep $y$ free, as the two bounds
+just mentioned do not change the optimum. Linear programming
+duality assigns multipliers of total mass one to the first
+line and arbitrary nonnegative multipliers to the second.
+Maximizing the remaining coefficient of $u_i$ over its interval
+contributes its positive part times $\log d_i$. Average the
+probabilities for the first line and separately those for
+each pair in the second line, using the dual multipliers as
+weights. Convexity of relative entropy can only decrease
+the resulting cost. This gives \eqref{sq:certificate} with
+cost at most the finite optimum. In the other direction,
+every choice in \eqref{sq:certificate} gives an upper bound
+on $y$ by adding the corresponding inequalities. The asserted
+equality follows. On each fixed support the displayed costs
+are continuous up to zero probabilities, so rational data
+give the same infimum.
+\end{proof}
+
+A positive infimum produces an abstract additive weight with
+a loss on $X$. The existence of a preflat realizing such a
+weight is a separate condition.
+
+\subsection{Oblique certificates for the quotient recurrence}
+\label{sq:oblique-certificates}
+
+The cost of a remaining simple factor in
+\eqref{sq:certificate} can be reduced. The change depends on the
+direction of the vertical wires and on which factors have a
+specified reduction. We give a version that uses just one
+certificate at one level of the adjacent-pair construction.
+
+Fix a basis of the vertical space. Call a horizontal simple class
+\(i\) arithmetic if in some horizontal basis its matrix has entries
+in \(\mathbb Z_{(2)}\) and reduces to the identity modulo two.
+Set
+\[
+ b_i=
+ \begin{cases}
+    \max(0,\log(d_i/2)) & \text{if \(i\) is arithmetic},\\
+    \log d_i             & \text{otherwise}.
+ \end{cases}
+\]
+Arithmetic reduction passes to horizontal subquotients.
+Indeed, intersect the horizontal invariant subspace with the
+given \(\mathbb Z_{(2)}\)-lattice. The intersection is saturated,
+so a basis of the intersection extends to a lattice basis.
+Taking the two diagonal blocks in this basis gives the assertion.
+
+For the data of \eqref{sq:certificate}, write
+\[
+ A=D(\alpha\Vert p_X)+\sum_{a,b}r_{ab}D(q_{ab}\Vert p_{ab}),
+ \qquad B=\sum_i\max(\rho_i,0)b_i.
+\]
+Here \(X\) denotes the crossing for which the data are chosen.
+In the next theorem it can be a quotient of arbitrarily high
+degree. The vertical register used to define all simple classes
+and ordered products is always the vertical register of \(X\).
+
+\begin{theorem}\label{sq:oblique-cert}
+Let \(T\) reduce to the identity modulo two, with horizontal and
+vertical dimensions \(q,d\ge2\). In the notation of the adjacent-pair
+recurrence, fix \(m\ge1\). Choose any certificate for \(X=U_m\)
+and put \(\beta_m=r_m/(d r_{m-1})\). Then
+\[
+ \frac{F_\square(T)}2
+ \ \ge\
+ \log q-\beta_m(A+B)
+       +\sqrt{\log^2 d+\beta_m^2 B^2}.
+\]
+At \(m=1\) this conclusion holds for every invertible \(T\),
+without the reduction hypothesis.
+\end{theorem}
+
+\begin{proof}
+Use the unit horizontal vector \(x=(1,0)\). Take the upward
+direction \(v=(c,\sqrt{1-c^2})\) with \(0\le c\le1\) for the
+vertical wires of the strip. Denote the resulting function
+by \(w_c\). For every invertible crossing \(S_i\),
+\(w_c(S_i)\ge d_i^c\). Indeed, in a strip of \(g\) columns
+move all inputs to \(-Rv\) and all outputs to \(Rv\). The
+merged map is invertible. After subtracting the transport cost
+and taking \(R\to\infty\), the horizontal pair contributes
+\(2gc\log d_i\), and each vertical pair contributes its full
+wire value. For an arithmetic class of dimension at least two,
+the estimate for several vertical terminals strengthens this to
+\(w_c(S_i)\ge2(d_i/2)^c\). Consequently
+\[
+  0\le u_i=\log(d_i/w_c(S_i))\le(1-c)b_i.
+\]
+The strip comparisons are unchanged in direction \(v\). The
+additive function on simple factors defined from \(w_c\)
+therefore satisfies all the product inequalities used in
+Theorem~\ref{sq:entropy-criterion}. Multiplying those inequalities
+by the certificate amounts gives
+\[
+ \log\frac{\dim X}{w_c(X)}
+ \le A+\sum_i \rho_i u_i\le A+(1-c)B.
+\]
+
+For the quotients \(U_j\) take the remote direction to be the same
+\(v\). The single-column estimate gives
+\(e_j\ge\log w_c(U_j)\).
+Put \(P_j=r_j(\log q-e_j)\). Then \(P_0=0\), and the vertical
+recurrence gives \(P_{j+1}\ge dP_j-P_{j-1}\).
+In fact, writing \(\delta_j=P_{j+1}-dP_j+P_{j-1}\ge0\), we have
+\[
+ P_m=r_{m-1}P_1+\sum_{j=1}^{m-1}r_{m-1-j}\delta_j
+ \ge r_{m-1}P_1.
+\]
+It follows that \(\log q-e_1\le\beta_m(A+(1-c)B)\).
+Returning to the square yields
+\[
+ \frac{F_\square(T)}2\ge
+ \log q-\beta_m(A+B)+c\beta_m B+\sqrt{1-c^2}\log d .
+\]
+Maximizing over \(c\) proves the theorem. For \(m=1\),
+\(\beta_1=1\) and the single-column comparison and transport
+give this inequality directly.
+\end{proof}
+
+For example, suppose the horizontal register admits a rational
+invariant flag with successive dimensions \(q_1,\ldots,q_s\).
+The same flag is invariant under every \(T_j\), since inversion
+and vertical block transpose preserve horizontal block triangularity.
+It therefore passes to the \(U_m\). For each \(m\) take no ordered
+pairs, and let \(\alpha=p_{U_m}\). We have \(A=0\) and \(B\le B_0\),
+where
+\[
+ B_0=\sum_{j=1}^s\frac{q_j}{q}\max(0,\log(q_j/2)).
+\]
+This follows by refining the flag to simple factors, whose
+dimensions in each subquotient are bounded by \(q_j\).
+The right side of Theorem~\ref{sq:oblique-cert} decreases in
+\(B\). As \(m\to\infty\), \(\beta_m\to1-a\), by the roots of
+the dimension recurrence (for \(d=2\), \(r_m=m+1\)).
+Consequently
+\[
+ \frac{F_\square(T)}2\ge
+ \log q-(1-a)B_0+
+      \sqrt{\log^2d+(1-a)^2B_0^2}.
+\]
+The one-step flag gives the universal bound. If all \(q_j\le2\)
+the center upper bound is attained. In particular a ternary
+horizontal alphabet with any proper nonzero rational invariant
+subspace has the full value, in every vertical dimension.
+
+\section{A bounded rectangular recurrence on a hook}
+\label{sq:hook}
+
+We give a numerical rigidity result for the rectangular
+$T$-system. Integers $p,q\ge0$ satisfy $p+q\ge2$. For
+$a,b\ge1$ put
+\[
+  \mathcal H=\{(a,b): a\le p\ \text{or}\ b\le q\}.
+\]
+The axes are included as boundary points. Write $D_{ab}$ for
+the dimension of the polynomial $\mathfrak{gl}_{p|q}$
+representation of rectangular shape $(b^a)$, equivalently
+the number of semistandard supertableaux of that shape. Set
+$D=1$ on the axes and $D=0$ outside the hook. Throughout,
+dimension counts even and odd vectors together. The usual
+super Jacobi--Trudi formula and the determinant condensation
+identity give
+\begin{equation}\label{sq:Q}
+    D_{ab}^2=D_{a,b+1}D_{a,b-1}+D_{a+1,b}D_{a-1,b}.
+\end{equation}
+This also follows by taking dimensions in
+\eqref{sq:yangianT} below.
+
+For $1\le a\le p$ and $b\ge q$, $D_{ab}$ is a polynomial
+in $b$ of degree $a(p-a)$ with positive leading coefficient.
+Indeed separate the even letters from the odd letters in a
+tableau. The even shape has rows
+$b-\nu_a,\ldots,b-\nu_1$, with $\nu\subseteq(q^a)$, while
+the remaining cells, rotated through a half-turn and transposed,
+give an ordinary tableau on $q$ letters of shape $\nu'$ after
+reversing the alphabet. For each $\nu$, the Weyl dimension
+formula for the even shape gives precisely this degree.
+At $a=p$ the even dimension is $s_\nu(1^p)$, independent of
+$b$. The dual Cauchy identity gives
+\[
+       D_{p,b}=\sum_{\nu\subseteq(q^p)}
+                       s_\nu(1^p)s_{\nu'}(1^q)=2^{pq}.
+\]
+The same formulas hold after transposing the shape and
+exchanging the alphabets, by the involution exchanging elementary
+and complete symmetric functions in the hook Schur formula. In particular
+$\log D_{ab}=O_{p,q}(\log(2+a+b))$ on the hook.
+
+\begin{proposition}\label{sq:rigidity}
+For each $(a,b)\in\mathcal H$ and each $n\equiv b-a\pmod2$
+let $x_{ab}(n)$ be positive, between $1/D_{ab}$ and $D_{ab}$.
+Use value one on the axes and zero outside the hook. Suppose
+for $n\not\equiv b-a\pmod2$ we have
+\begin{equation}\label{sq:T}
+ x_{ab}(n-1)x_{ab}(n+1)=
+ x_{a,b-1}(n)x_{a,b+1}(n)+
+ x_{a-1,b}(n)x_{a+1,b}(n).
+\end{equation}
+Put $u_{ab}(n)=\log(D_{ab}/x_{ab}(n))$ on the hook,
+including the axes. If $p,q>0$, impose the following two
+boundary conditions. On $(p,q+t)$ and on $(p+t,q)$ for
+$t\ge0$, the respective functions $u_{ab}(n)$ extend to nonnegative functions $v(n,t)$ for all integral $t$
+on the corresponding parity lattice, satisfying
+\[
+         v(n-1,t)+v(n+1,t)=v(n,t-1)+v(n,t+1).
+\]
+Then $x_{ab}(n)=D_{ab}$ everywhere on the hook.
+\end{proposition}
+
+\begin{proof}
+Fix $0<\epsilon<1/2$, and put
+\[
+       U_{ab}=\sum_{n\equiv b-a\ (2)}
+                        e^{-\epsilon |n|}u_{ab}(n).
+\]
+It is zero on the axes and at most
+$C\epsilon^{-1}\log(2+a+b)$ elsewhere on the hook. Write
+\[
+ P_{ab}=\frac{D_{a,b+1}D_{a,b-1}}{D_{ab}^2},\qquad
+ Q_{ab}=1-P_{ab}.
+\]
+By \eqref{sq:Q}, \eqref{sq:T} and convexity of $-\log$,
+\begin{align}
+ 2U_{ab}
+ &\le P_{ab}(U_{a,b-1}+U_{a,b+1})
+       +Q_{ab}(U_{a-1,b}+U_{a+1,b})
+       +C\epsilon\log(2+a+b).                       \label{sq:mean}
+\end{align}
+A term with zero coefficient is omitted. Indeed the weighted
+sum of the two translates on the left before this estimate is
+$2\cosh(\epsilon) U_{ab}$ minus at most
+$2\sinh(\epsilon)u_{ab}(0)$, with no subtraction on the odd
+parity lattice.
+
+Let $U_*$ be the maximum over $0\le a\le p,\ 0\le b\le q$.
+For $p,q>0$ the boundary extension implies
+\begin{equation}\label{sq:wave}
+        U_{p,q+t},\ U_{p+t,q}\le e^{\epsilon t} U_*
+                      \qquad(t\ge0).
+\end{equation}
+In fact in coordinates $n+t,n-t$ the wave equation states
+that every mixed first difference is zero. On the full
+lattice its solutions are $A(n+t)+B(n-t)$.
+Every pair of arguments in the common parity class occurs, so
+the two summands can be chosen nonnegative by subtracting
+$\inf A$ from one and adding it to the other. Shifting the
+two sums at $t=0$ proves \eqref{sq:wave}. If $p=0$ or $q=0$,
+the corresponding boundary is an axis or has dimension one,
+and the estimate holds with $U_*=0$.
+
+Consider the horizontal arm $1\le a<p,\ b=q+t$ with $t>0$.
+Let $L=\lfloor1/\epsilon\rfloor$. The affine function
+$A_t=(1+2\epsilon t)U_*$ dominates both lateral boundaries
+$a=0,p$ for $0\le t\le L$, by \eqref{sq:wave}. Define
+\[
+        h_a=a(p-a),\qquad
+        M_t=\max\left(0,\max_{1\le a<p}
+                           \frac{U_{a,q+t}-A_t}{h_a}\right).
+\]
+If the arm has no such $a$, simply omit it. We have
+$M_0=0$ and $M_L\le C L\log(2+L)$. For all $1\le t<L$,
+\begin{equation}\label{sq:potential}
+      (2+c/t^2)M_t\le M_{t-1}+M_{t+1}
+                         +C\epsilon\log(2+t)
+\end{equation}
+for constants $c>0,C$ depending only on the hook.
+To see this, take a maximizing $a$ when $M_t>0$. Subtract
+the affine function in \eqref{sq:mean} and use
+$h_{a-1}+h_{a+1}=2h_a-2$. The extra coefficient on the left
+is $2Q_{a,q+t}/(P_{a,q+t}h_a)$. Here $P$ is bounded away
+from zero and $Q$ is positive. The polynomial degree above
+gives
+\[
+         P_{a,q+t}=1-h_a/t^2+O(t^{-3}),
+\]
+by expanding $D_{a,q+t-1}D_{a,q+t+1}/D_{a,q+t}^2$.
+There are only finitely many remaining indices and the estimate
+follows. When $M_t=0$ it holds directly.
+
+Choose $1<\gamma<2$ sufficiently close to one that for every
+$t\ge1$
+\[
+  (2+c/t^2)t^\gamma-(t-1)^\gamma-(t+1)^\gamma
+                           \ge \tfrac c2 t^{\gamma-2}.
+\]
+For $t\ge2$ this follows by the second derivative bound on
+$[t-1,t+1]$ and for $t=1$ by continuity at $\gamma=1$.
+For large enough fixed $C_1$, the function
+\[
+                 C_1 L^{1-\gamma}\log(2+L)\,t^\gamma
+\]
+is an upper barrier in \eqref{sq:potential}. It dominates
+at $0,L$, and its left side minus the two neighboring values
+dominates $C\epsilon\log(2+t)$ at every interior point.
+A positive interior maximum of the difference from this
+barrier would contradict the strictly positive potential.
+Thus for each fixed $t$ we have
+\[
+                 U_{a,q+t}\le (1+2\epsilon t)U_*+o(1)
+                   \qquad(\epsilon\downarrow0).
+\]
+The vertical arm has the same estimate. In particular every
+neighbor outside the central rectangle is at most
+$(1+2\epsilon)U_*+o(1)$ when adjacent to it.
+
+If $p,q>0$, both coefficients in \eqref{sq:mean} are positive
+throughout the interior index set $1\le a\le p,\ 1\le b\le q$.
+Starting at a maximum and iterating the averaging inequality
+for at most $p$ steps, stopping on the axes or on leaving the
+rectangle, gives a weight at least $\delta>0$ on the zero
+boundary. Indeed the path decreasing $a$ at each step stays
+inside until it reaches that boundary, and the rectangle is
+fixed and finite. All other terms are bounded by the preceding
+neighbor estimate. Consequently
+\[
+        U_*\le(1-\delta)(1+2\epsilon)U_*+o(1).
+\]
+Thus $U_*\to0$. In the remaining cases $U_*=0$ already.
+The fixed-$t$ estimates and \eqref{sq:wave} give $U_{ab}\to0$
+at every fixed index. Each individual nonnegative term has
+weight tending to one, so every $u_{ab}(n)$ vanishes.
+\end{proof}
+
+\section{Rectangular evaluation modules}
+\label{sq:yangian}
+
+Let $H$ have a homogeneous basis with $p$ even and $q$ odd
+basis vectors, $p+q=d$. Write $|j|\in\{0,1\}$ for the parity
+of $e_j$, $\Pi_M$ for the parity operator of a superspace $M$,
+and
+\[
+     B_0(e_i\otimes e_j)=(-1)^{|i||j|}e_j\otimes e_i,\qquad
+     D_0=PB_0 .
+\]
+We first prove Theorem~\ref{sq:main} for $B_0$. The proof needs the
+ordinary, ungraded product of crossings, so we specify how
+the signs enter.
+
+Use the conventions of Lu and Mukhin \cite{sqLM}. The generating
+series of $Y(\mathfrak{gl}_{p|q})$ have coproduct, shift and
+evaluation given by \cite[(2.14), (2.16), (2.27)]{sqLM}.
+For a $\mathfrak{gl}_{p|q}$-module $M$, write $M[k]$ for the
+shifted evaluation module with
+\[
+   T_{ij}(u)=\delta_{ij}I+\frac{(-1)^{|i|}E_{ij}}{u+k},
+   \qquad
+   \Delta T_{ij}(u)=\sum_\ell T_{i\ell}(u)\otimes T_{\ell j}(u).
+\]
+Here $E_{ij}$ is the action of the indicated matrix unit.
+Let $X_{ab}(k)$ be the class of the shifted evaluation module
+of shape $(b^a)$ in the hook, with the natural parity of the
+highest vector. Use the trivial class on the axes and zero
+outside the hook. The identities we need in the Grothendieck
+ring are commutativity and
+\begin{align}
+ X_{ab}(k) X_{ab}(k+1)
+   &= X_{a,b+1}(k)X_{a,b-1}(k+1) \notag\\
+   &\quad +X_{a-1,b}(k)X_{a+1,b}(k+1).             \label{sq:yangianT}
+\end{align}
+Indeed \cite[Lemma 2.8 and Corollary 2.9]{sqLM} give an
+injective character map into a commutative ring, retaining
+parity. The ordinary shapes are evaluation modules by the
+case of empty inner shape in \cite[Theorem 3.4]{sqLM}.
+By \cite[Theorem 3.16 and Corollary 3.18]{sqLM} the class of
+the rectangle is
+\[
+            \det\big[X_{a-i+j,1}(k+j-1)\big]_{i,j=1}^b
+\]
+with the convention that negative lengths are zero.
+Condensation in the determinant of size $b+1$ gives
+\eqref{sq:yangianT}. The axis conventions apply to lengths
+zero. Taking dimensions gives \eqref{sq:Q}.
+
+For $q=0$ one can also deduce the same identities by truncating
+the positive super case $(p,1)$. Take the zero weight space for
+the last diagonal matrix unit in tensor products of polynomial
+evaluation modules and their subquotients. All its weights are
+nonnegative integers before truncation, so the operation is
+exact and commutes with tensor products. The upper left $p$ by
+$p$ Yangian matrix acts there. Its coproduct term through $p+1$
+vanishes since $T_{i,p+1}$ lowers the last weight on the first
+factor. A polynomial evaluation module truncates to its ordinary
+counterpart, or to zero when its shape has more than $p$ rows,
+as is seen on signed tensor space with Young symmetrizers.
+This proves the required identities and commutativity even
+when the super result is stated with both ranks positive.
+For the crossing statement the case $p=0$ reduces to the
+ordinary case by negating the parameters and the crossings.
+We therefore assume $p>0$ in what follows.
+
+\subsection{Passage to rational crossings}
+
+Fix $u_1,\ldots,u_s\in\mathbb Q$. For the moment the shifts $k$
+vary over finitely many cosets of $\mathbb Z$ in $\mathbb Q$
+such that $u_j+k\notin\mathbb Z$ throughout. For a module with
+rational series regular at these parameters define the matrix
+on $M\otimes H$ by ordinary vertical blocks
+\[
+                 L^M_{ij}(u)=T^M_{ij}(u)\Pi_M^{|j|}.
+\]
+Then as ordinary matrices
+\[
+             L^{M\otimes N}_{ij}(u)
+                  =\sum_\ell L^M_{i\ell}(u)\otimes L^N_{\ell j}(u).
+\]
+In fact the super coproduct contributes the sign
+$(-1)^{(|\ell|+|j|)|x|}$ on a homogeneous vector $x$ of $M$.
+The final parity operator changes this to the required signs
+$(-1)^{|\ell||x|+|j||y|}$ on $x\otimes y$.
+For $V=H^{\otimes s}$ use the ordered product
+\[
+                 L^M=L^M_{M,H_s}(u_s)\cdots L^M_{M,H_1}(u_1).
+\]
+The product still preserves multiplication of classes, as
+$M$ and $N$ act on disjoint factors in different columns.
+Restriction to a graded submodule and passage to a quotient
+commute with evaluating the series. This follows first for the
+series at infinity and hence for rational matrix functions by
+uniqueness. In particular all subquotients are regular where
+the original representation is regular. The construction
+preserves the Grothendieck identities for the objects used here,
+since the operations are exact and all relevant crossings
+are invertible.
+
+Here are details about the ground field and invertibility.
+The polynomial modules have rational forms, realized on the
+images of the Young symmetrizers in signed tensor space by
+super Schur--Weyl duality \cite{sqBR}. Their matrix units act
+integrally in a suitable lattice. Indeed intersect the rational
+subspace with the standard tensor lattice on which the matrix
+units act integrally. We also use induced modules below with
+integral matrices in an explicit exterior basis.
+For a single $j$ choose a prime dividing the reduced denominator
+of $u_j+k$. At this prime $L^M(u_j)$ reduces to the diagonal
+matrix with blocks $\Pi_M^{|i|}$, which is invertible. Its
+inverse transposed in the horizontal register is invertible by
+the same reduction. In the product over $j$ the horizontal
+partial transpose reverses the order of factors because their
+vertical spaces are disjoint. Thus $L^M$ and its inverse
+partial transpose are invertible even when the primes chosen
+for different $j$ differ.
+
+The complex identities of classes imply the rational identities
+used in $\mathcal R_V$. To see this, equality of classes gives
+equality of traces of all words in the vertical blocks, including
+the empty word. For a finite family of rational representations
+take the image of the rational free algebra on their direct sum.
+Modulo its radical this is a product of simple Artinian algebras.
+A lift of the central idempotent of a factor has trace equal to
+the multiplicity of its simple module times that module's
+rational dimension. The trace comparison therefore detects
+all rational composition multiplicities.
+
+\subsection{Continuation of the boundary rectangles}
+
+We give the continuation when $p,q>0$. Let
+$\mathfrak g=\mathfrak{gl}_{p|q}$ have even diagonal blocks
+$\mathfrak g_0$ and odd upper and lower blocks
+$\mathfrak g_+,\mathfrak g_-$. For integers $c,e$ let $K(c,e)$
+be induced from the even line on which the diagonal blocks act
+by $c\operatorname{tr}$ and $e\operatorname{tr}$, respectively,
+and $\mathfrak g_+$ acts by zero. The enveloping algebra
+basis theorem identifies its superspace with
+$\bigwedge(\mathfrak g_-)$, of dimension $2^{pq}$.
+Commuting matrix units through an ordered exterior monomial
+shows that their entries in this basis are integral polynomials
+in $c,e$. The commutator relations have integral structure
+constants and the only evaluation on the generating line is by
+the two indicated traces.
+
+For $t\ge0$ the modules for $(p,q+t)$ and $(p+t,q)$ are
+respectively
+\[
+                     K(q+t,0),\qquad K(q,t)
+\]
+up to the parity of the highest line. Indeed the highest
+weights read from the hook partitions are
+$((q+t)^p\mid 0^q)$ and $(q^p\mid t^q)$.
+The even subalgebra on the highest line is one-dimensional
+in both cases. Thus the induced modules surject onto the
+simple modules, and both dimensions are $2^{pq}$ by the
+dimension calculation of Section~\ref{sq:hook}. The highest
+line has parity zero on the first arm and $qt\bmod2$ on
+the second. A parity change is tensoring with the odd trivial
+line, whose class is a central involution among these modules.
+In \eqref{sq:yangianT} on the second arm for $t\ge1$, the two
+products have the same even total parity shift, since
+$q(t-1)+q(t+1)=2qt$. The identities thus hold for the induced
+modules with even generating lines on both arms.
+
+For $t\ge1$ there is only one product on the right side of
+\eqref{sq:yangianT} on either arm. This identity extends to all
+integers $t$ on each arm when the classes are replaced by those
+of the indicated induced modules with the same shifts.
+Indeed for each word in the vertical blocks, both traces are
+polynomials in $t$, since the spectral denominators do not
+depend on $t$. The traces agree at every positive integer, so
+they agree identically. The rational trace criterion proves
+the continuation of the identities in $\mathcal R_V$.
+
+\subsection{The equality in the strip bound}
+
+Use Proposition~\ref{sq:character} for all the commuting
+crossings just constructed, including all rectangles, the
+two extended families when present, and the odd trivial line.
+For the continued objects the commuting identities follow also
+by polynomial continuation of traces in one parameter at a
+time, starting with nonnegative indices.
+That line has $f$-value one since its square is the unit.
+Fix one shift coset $k_0+\mathbb Z$ and put
+\[
+              x_{ab}(2l+b-a)=f\big(L^{X_{ab}(k_0+l)}\big)
+                        \qquad(l\in\mathbb Z),
+\]
+using $L^X$ also for the class of the crossing. The preceding
+invertibility and Proposition~\ref{sq:character} give the
+bounds in Proposition~\ref{sq:rigidity}. Relation
+\eqref{sq:yangianT} gives \eqref{sq:T} with the specified
+centering. The continuation provides the full boundary wave
+equations after taking logarithms, since the induced modules
+have the same constant dimension throughout. It follows that
+$f$ agrees with dimension on every rectangle, in every chosen
+coset. Hence $w$ is maximal on every ordered product of these
+crossings and every horizontal subquotient of such a product.
+
+For the defining module in one vertical column, conjugating
+by $\Pi_H$ on the horizontal space gives
+\[
+                 D_0+\frac{\Omega}{u+k}.
+\]
+Indeed $(-1)^{|i|}E_{ij}\Pi_H^{|j|}=
+(-1)^{|i|+|j|}E_{ij}$. The same conjugation works in every
+column. Transposing the vertical indices changes $\Omega$ to
+$P$ and leaves $D_0$ unchanged. For distinct vertical registers
+the partial transpose in all of them preserves the order of the
+factors because each belongs to a different register.
+Thus with the strip read from top to bottom this crossing
+represents the upward physical grid with entries
+$D_0+P/(u_j+k_i)$. Reversing the vertical direction reverses
+the order of horizontal rows, which may be chosen in either
+order. This uses no invariance of $F$ under reflection.
+Taking $g=h=1$ in Lemma~\ref{sq:strip-lemma} proves the
+assertion for $B_0$, and also proves maximality of the entire
+strip for every repeated stack of such rows.
+
+\section{Transfer along the boundary of a grid}
+\label{sq:transfer}
+
+We finish the proof of Theorem~\ref{sq:main} by comparing
+the representations of symmetric groups produced by two braid
+operators. In \cite[notes 18 and 19]{sqNotes} a low-dimensional
+boundary network implements an inverse of a grid operator.
+Here we implement an intertwiner between two grids. One
+of them already has maximal value by Section~\ref{sq:yangian}. Equivalence of these
+representations for unitary involutive braid operators is studied
+in \cite{sqLPW}. We need neither unitarity nor a tensor product
+factorization of the intertwiner.
+
+\begin{lemma}\label{sq:cycles}
+Suppose $c_3(B)=c_5(B)=d$. There are nonnegative integers
+$p,q$ with $p+q=d$ such that the representations
+$\rho_{B,N}$ and $\rho_{B_0,N}$ of the symmetric group $S_N$
+on $H^{\otimes N}$, sending adjacent transpositions to $B$
+and the corresponding super flip $B_0$, are isomorphic over
+$\mathbb Q$ for every $N$.
+\end{lemma}
+\begin{proof}
+Write $c_r$ for the trace of an $r$-cycle on $r$ registers.
+Trace on an arbitrary permutation is the product over cycles,
+by conjugating to cycles on successive intervals.
+For $S_{n+1}$ on positions $0,\ldots,n$, let $\phi_n$ be
+normalized trace in $\rho_{B,n+1}$ and set
+\[
+               A_n=\frac d n\sum_{i=1}^n(0\,i)
+                     \quad\text{in }\mathbb Q[S_{n+1}].
+\]
+For each fixed $k\ge1$, the fraction of ordered $k$-tuples of
+distinct indices tends to one. Each gives a $(k+1)$-cycle.
+All normalized character values have modulus at most one.
+Hence
+\[
+                  \lim_{n\to\infty}\phi_n(A_n^k)=c_{k+1}/d .
+\]
+Each finite group representation becomes unitary after we
+average an inner product. Then $A_n$ is self-adjoint of
+norm at most $d$. The two hypotheses say that the second
+and fourth moments tend to one, so
+$\phi_n((A_n^2-I)^2)\to0$. Cauchy--Schwarz with $A_n^k$
+gives $c_{k+3}=c_{k+1}$ for every $k\ge1$.
+Also $|c_2|\le d$ by the first two moments, and
+$c_2\equiv d^2\equiv d\pmod2$ since $B$ is an involution.
+Take $p=(d+c_2)/2$ and $q=(d-c_2)/2$.
+The super flip on this space has cycle traces
+$p+(-1)^{r-1}q$, the same as $B$. Equality of characters
+gives the isomorphism, also over $\mathbb Q$ by semisimplicity
+and the rational trace criterion.
+\end{proof}
+
+\begin{proof}[Proof of the trace assertion in Corollary~\ref{sq:integral}]
+When $B\equiv P\bmod2$, each odd cycle reduces to the usual
+permutation of tensor factors. Its eigenvalues in characteristic
+zero are roots of unity of odd order dividing the cycle length.
+At any place over two, distinct roots of this order have distinct
+reductions, since the polynomial of these roots has separable
+reduction. The two characteristic polynomials are equal modulo
+that place. Thus the multiplicities of the roots in characteristic
+zero agree and the cycle traces are $d$.
+\end{proof}
+
+\begin{lemma}\label{sq:mpo}
+For each $N$ choose a rational invertible intertwiner $J_N$
+from $\rho_{B,N}$ to $\rho_{B_0,N}$. Across each cut after
+the first $k$ registers its rank as an element of
+\[
+       \mathrm{End}(H^{\otimes k})\otimes
+       \mathrm{End}(H^{\otimes(N-k)})
+\]
+is at most $\binom{k+d^2-1}{d^2-1}$. The same bound holds
+for $J_N^{-1}$. If the registers occur in order along a path
+of length $L$, applying either map costs at most
+$C_d L\log(N+1)$ in preflat value.
+\end{lemma}
+\begin{proof}
+The left components at the cut intertwine the representations
+of the subgroup $S_k$ on the first $k$ sites. Their space has
+the dimension of the commutant of the super permutation action,
+by Lemma~\ref{sq:cycles}. Conjugation by a super permutation
+carries a matrix unit indexed by a pair of words to a signed
+matrix unit with the positions simultaneously permuted.
+Each orbit contributes at most one dimension of invariants.
+The histogram of the $d^2$ possible pairs of letters determines
+the orbit. This gives the asserted bound in both directions.
+
+For completeness, view a map as a tensor with one local
+input-output pair at each site. Factor the first flattening
+through a space of its rank, using linearly independent left
+factors. Repeat at each successive cut on the remaining tensor
+with the preceding auxiliary index included. Independence
+ensures that its rank is the original cut rank. This writes
+the map as a chain of local tensors joined by auxiliary wires
+of the stated dimensions. Contracting these tensors at the
+sites gives the cost bound. All factorizations are rational.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sq:main}]
+Fix the $r$ by $s$ tile in the theorem and denote its grouped
+crossing by $C$. Repeat the tile $g$ times horizontally and
+$m$ times vertically. The $m$ horizontal registers on each side
+are placed together at $(0,0)$ and $(2g,0)$. The vertical
+registers are placed in groups of $s$ at $(2j-1,\pm m)$ for
+$1\le j\le g$. Write $Z_B$ for this tensor. Building the grid
+from translated copies of the tile and moving the horizontal
+ends to height zero gives
+\begin{equation}\label{sq:gridupper}
+              F(Z_B)\le gm F_\square(C)+O_{r,d}(m^2).
+\end{equation}
+The corresponding super grid satisfies
+\[
+               F(Z_{B_0})=2gm(r+s)\log d
+\]
+by the final strip assertion of Section~\ref{sq:yangian}.
+For $p=0$ one can also use $B_0=-P$ and change the signs
+of all parameters in the ordinary even case. If all the
+perturbation parameters $t$ are zero, every super crossing is
+diagonal and the horizontal register splits into lines with
+invertible vertical action. Each line has strip value one by
+local equivalence with vertical wires. Thus the same conclusion
+holds in the unperturbed case by Lemma~\ref{sq:strip-lemma}.
+
+Read the grid from its input sides to its output sides,
+with $N=mr+gs$ elementary registers. In the input order list
+the horizontal registers from top to bottom and then the
+vertical registers from left to right. The output order has
+the vertical registers first and the horizontal registers
+second, in those same internal orders. At a crossing the
+adjacent horizontal and vertical positions exchange order,
+so the operator in this changing order is
+$PR_B(t)=B+tI$. Processing the cells in any order consistent
+with the wires therefore gives the action of a single element
+of $\mathbb Q[S_N]$. This element is the ordered product of
+the adjacent transpositions plus their respective scalar terms
+and is independent of the chosen braid representation.
+
+The intertwiner $J_N$ on outputs and $J_N^{-1}$ on inputs
+convert $Z_B$ into $Z_{B_0}$, using the transpose of the input
+map on tensor legs. Transposition preserves every cut rank.
+On each boundary the listed sites lie in order on a path of
+length $O(g+m)$, including repeated sites. Lemma~\ref{sq:mpo}
+gives
+\[
+       2gm(r+s)\log d
+         \le F(Z_B)+O_{r,s,d}((g+m)\log(g+m)).
+\]
+Take $m=\lfloor\sqrt g\rfloor$ and divide by $gm$ in this
+inequality and \eqref{sq:gridupper}. Both errors tend to zero.
+Creating all four grouped legs from the center gives the
+matching upper bound. The single crossing is the case
+$r=s=1$.
+\end{proof}
+
+\section{Hecke braid operators}
+\label{sq:hecke}
+
+Let $v$ be a rational unit at two, $v\ne\pm1$, and put
+$\gamma=v-v^{-1}$. Suppose that a rational braid operator $B$
+on $H^{\otimes2}$ satisfies
+\[
+ B^2=I+\gamma B,\qquad B\equiv P\pmod 2.
+\]
+Throughout this section the congruence includes integrality at
+two. Write
+\[
+                 c(x)=\frac{\gamma x}{1-x}.
+\]
+The main additional issue is the extension of the two boundary
+sequences in Proposition~\ref{sq:rigidity}. We obtain the
+extension by interpolation of weighted traces over a finite
+extension of the two-adic numbers.
+
+\begin{theorem}\label{sq:hecke-main}
+Every translation-invariant rational preflat satisfies
+\[
+           F_\square\big(P(B+tI)\big)=4\log d
+                           \qquad(t\in 2\mathbb Z_{(2)}).
+\]
+More generally the grouped grid of Theorem~\ref{sq:main}
+has value $2(r+s)\log d$ for the crossings
+$P(B+c(\xi_i z_j)I)$, where $\xi_i,z_j$ are nonzero rationals
+and all $c(\xi_i z_j)$ are defined and in $2\mathbb Z_{(2)}$.
+\end{theorem}
+
+\subsection{Reduction to an ordered basis}
+
+Let $\mathcal H_n$ denote the finite type $A$ Hecke algebra
+with generators $b_i$, braid relations and
+$b_i^2=1+\gamma b_i$. Its action on $H^{\otimes n}$ sends
+$b_i$ to $B$ on positions $i,i+1$. For $p+q=d$ there is a
+model $B_{p,q}$ on an ordered basis. It acts by $v$ on
+$e_i\otimes e_i$ for $i\le p$, and by $-v^{-1}$ on the
+remaining equal pairs. For $i\ne j$ it acts by
+\[
+ B_{p,q}(e_i\otimes e_j)
+        =e_j\otimes e_i+\gamma\mathbf1_{\{i>j\}}e_i\otimes e_j .
+\]
+Indeed each space of words of given letter counts is the
+parabolically induced module from the one-dimensional
+representations on the equal-letter blocks of the sorted word.
+The displayed rule is the multiplication rule on the minimal
+coset representatives, which verifies the relations.
+
+For example, take $d=3$, $p=2$, $q=1$, $v=3$ and $t=2$.
+Then $3P(B_{2,1}+2I)$ is an integral lift. For $i\ne j$,
+the coefficient interchanging $e_i\otimes e_j$ with
+$e_j\otimes e_i$ is $6$ or $14$ according to the order.
+Thus the off-diagonal vertical blocks give all off-diagonal
+horizontal matrix units up to nonzero scalars. They generate
+the full matrix algebra, so a proper invariant flag is
+unavailable. Both parts of the hook enter the proof in this
+example.
+
+\begin{lemma}\label{sq:hecke-classes}
+For some $p,q$ the tensor space representations of all
+$\mathcal H_n$ for $B$ are isomorphic over $\mathbb Q$ to
+those for $B_{p,q}$. In this model the multiplicity of shape
+$\lambda$ in the space of words of weight $\mu$ is the number
+of semistandard supertableaux of shape $\lambda$ and weight
+$\mu$, with the first $p$ letters even.
+\end{lemma}
+
+\begin{proof}
+We use the usual split semisimple description of the finite
+Hecke algebras at this parameter. The simple modules are
+indexed by partitions and their induction coefficients are
+the ordinary Littlewood--Richardson coefficients. One way
+to see the parameter independence is to use the seminormal
+matrices in \cite[Theorems 4.1 and 6.1]{sqRamA} for straight
+shapes. They are rational in $v$ and regular for positive
+real $v$, with the usual Young matrices at the removable
+singularity $v=1$. The characters stay linearly independent,
+so restriction multiplicities, found by solving linear
+systems of characters, are locally constant integers.
+Replacing $b_i,v$ by $-b_i,-v$ handles negative $v$.
+Frobenius reciprocity gives the induction statement.
+The description by weights follows from the induced modules
+above and the horizontal and vertical Pieri rules.
+
+Let $m_\lambda$ be the multiplicity for $B$. Restriction to
+a product of finite Hecke algebras acts on disjoint tensor
+factors. Thus the map from symmetric functions sending
+$s_\lambda$ to $m_\lambda$ is multiplicative. Write $a_j$ for
+the image of the $j$th power sum. For each $n$, form the
+ordinary symmetric group representation with the same
+multiplicities. By the Frobenius character formula its trace
+on cycle type $\mu$ is $\prod_i a_{\mu_i}$. In particular
+$a_1=d$. Its commutant dimension satisfies
+\[
+       \sum_{\lambda\vdash n}m_\lambda^2
+                        \le\binom{n+d^2-1}{d^2-1},
+\]
+since this is also the Hecke commutant dimension, bounded
+by reduction to the flip. By character orthogonality the
+left side is the mean square character on $S_n$, whence
+$a_n^2/n$ is at most the same bound by taking just the
+$n$-cycles. Consequently $a_n$ grows at most polynomially.
+
+We have $a_3=d$. In fact $b_1b_2$ acts on the two
+one-dimensional modules by $v^2,v^{-2}$ and on the
+two-dimensional module has characteristic polynomial
+$X^2+X+1$. The latter follows directly from the seminormal
+matrices. Reduction at two separates $X^2+X+1$ from $X-1$.
+Hence $m_{(2,1)}$ equals its value for the ordinary permutation
+action, namely $(d^3-d)/3$. This gives $a_3=d^3-3m_{(2,1)}$.
+
+As in Lemma~\ref{sq:cycles}, take the normalized spectral
+measures of $d\sum_{i=1}^n(0\,i)/n$ for the resulting
+ordinary representations of $S_{n+1}$. Any weak limit on
+$[-d,d]$ has moments $a_{k+1}/d$ of order $k$. Polynomial
+growth forces support in $[-1,1]$ by the even moments.
+The second moment is one, so the measure is supported on
+$\{-1,1\}$. It follows that $a_{2k+1}=d$ and $a_{2k}=a_2$
+for $k\ge1$. Since $|a_2|\le d$ and
+$a_2\equiv d^2\pmod2$, take $p=(d+a_2)/2$, $q=d-p$.
+The resulting character is that of the super permutation
+action, whose weight multiplicities agree with the model by
+the same Pieri rule. This proves the lemma.
+\end{proof}
+
+The boundary comparison in Section~\ref{sq:transfer} now
+applies to $\mathcal H_N$ in place of $\mathbb Q[S_N]$.
+The prefix commutant has the polynomial bound just proved.
+The two grid maps are actions of the same product of
+$b_i+c(\xi z)$ on the indicated adjacent positions. Thus it
+suffices to prove maximal strip values for $B_{p,q}$.
+
+\subsection{Rectangles in the affine Hecke algebra}
+
+Adjoin commuting invertible $Y_1,\ldots,Y_n$ to $\mathcal H_n$,
+with
+\[
+     b_iY_i b_i=Y_{i+1},\qquad
+     b_iY_j=Y_j b_i\quad(j\ne i,i+1).
+\]
+Denote this affine algebra by $\widehat{\mathcal H}_n$.
+Use finite-dimensional modules whose joint eigenvalues belong
+to a fixed union of progressions $\xi v^{2\mathbb Z}$.
+Their character records each word of joint eigenvalues, with
+multiplicity the dimension of its generalized weight space.
+In the following lemma multiplication means parabolic induction
+from two consecutive intervals. The character of a product is
+the shuffle of the two characters, with all interleavings
+counted. Indeed the Bernstein basis gives a filtration of the
+induced space as a module for the $Y_i$, by length of minimal
+coset representatives. Moving a $Y_i$ past the corresponding
+Hecke word permutes its index in the leading term and produces
+only shorter terms. The successive quotients give the
+announced shuffles.
+
+For fixed $\xi$ write $M_{ab}(k)$ for the evaluation Specht
+module of shape $(b^a)$ with $Y_1=\xi v^{2k}$. Its character
+is the sum over standard tableaux, reading in numerical order
+the letters $\xi v^{2(k+j-i)}$ in cells $(i,j)$, by
+\cite[Theorem 4.1]{sqRamA}. The affine action on a straight
+shape is already generated by the finite Hecke action and the
+scalar $Y_1$. Use the unit module in degree zero on the axes.
+
+\begin{lemma}\label{sq:affine-T}
+The classes commute and satisfy \eqref{sq:yangianT} with $M$
+in place of $X$.
+\end{lemma}
+
+\begin{proof}
+We recall why word characters detect classes, the ungraded
+form of the character theorem discussed in
+\cite[Section 2.10]{sqKleshchev}. Work over $\mathbb C$.
+For a letter $i$ the principal series with $m$ equal letters
+$i$ is irreducible by Kato's criterion
+\cite[Theorem 2.5]{sqRamK}, since the ratios are one.
+To use the weight-lattice formulation there, divide each
+$Y_j$ by $i$. The central product is then one on the
+principal series, so its torus lattice is the quotient
+$\mathbb Z^m/\mathbb Z(1,\ldots,1)$. Every root ratio is
+$1\ne v^{\pm2}$. The case $m=1$ is immediate.
+It is the only simple with this weight, as a common
+eigenvector gives a map onto any such simple. Call it $L$.
+Given a simple $S$ with some weight ending in $i$, let $m$
+be the greatest possible suffix length consisting of $i$'s.
+In its parabolic restriction take the part with last $m$
+letters all $i$. This is a submodule for the parabolic since
+the symmetric functions of the last $m$ variables are central
+in that factor. Take a simple submodule $N\otimes L$ of it.
+No weight of $N$ ends in $i$. By adjunction $S$ is a quotient
+of the induced product of $N$ and $L$. The specified suffix
+part of that product is exactly $N\otimes L$, by the shuffle
+rule and the inclusion of the inducing space. Thus the same
+is true in $S$. Furthermore the induced product has only
+one simple quotient up to isomorphism. Two distinct simple
+quotients would give a quotient onto their direct sum, which
+would double the required suffix dimension.
+
+In any putative linear relation between simple characters,
+choose an ending letter and take the maximal suffix length
+among the simples occurring for that letter. Extracting these
+suffixes gives a relation between characters of distinct $N$,
+up to the common factor $\dim L$. Induction on the length
+gives independence. The identities for rational classes
+follow by descent. For example, equality after scalar
+extension gives equality of rational traces on the finite
+image algebra, where traces separate classes by its simple
+Wedderburn components.
+
+The shuffle rule now proves commutativity. In the shuffle
+algebra denote the increasing segment of length $l$ starting
+at $k$ by $h_l(k)$, with letters numbered by their exponent
+index in $\xi v^{2\mathbb Z}$. Use zero for negative lengths
+and the empty word for length zero. The rectangle character
+equals
+\[
+                 \det\big[h_{b-i+j}(k+1-j)\big]_{i,j=1}^a .
+\]
+Indeed start $a$ particles at $k+1-j$ and advance one particle
+by one at each step, recording its position just before the
+step. The determinant sums all paths to permutations of
+the endpoints $k+1-i+b$ with the permutation signs.
+At the first collision exchange the two future trajectories.
+This preserves the recorded word and reverses the sign.
+The surviving paths preserve strict order and are precisely
+the successive additions of cells of a standard tableau.
+Condensing the determinant of size $a+1$ proves the asserted
+identity after a shift of $k$.
+\end{proof}
+
+\subsection{A balanced product of crossings}
+
+Fix the model $B=B_{p,q}$. Use a right action of $\mathcal H_n$
+on $H^{\otimes n}$, so that acting by a product of generators
+applies them in the written order. Define
+\[
+           W_M=H^{\otimes n}\otimes_{\mathcal H_n} M .
+\]
+This is exact by finite Hecke semisimplicity. Let $z$ be a
+vertical parameter such that $c(z y)$ is defined for every
+allowed letter $y$. On $H^{\otimes(n+1)}\otimes M$ take
+\begin{equation}\label{sq:balanced}
+       (B_1+c(zY_1))\cdots (B_n+c(zY_n)),
+\end{equation}
+with $B_i$ on the indicated tensor positions and the rightmost
+operator applied first. Regard the first $n$ positions as
+horizontal on input and the last $n$ positions as horizontal
+on output.
+
+\begin{lemma}\label{sq:balanced-lemma}
+The product \eqref{sq:balanced} descends to a map
+$W_M\otimes H\to H\otimes W_M$. With the output restored
+to horizontal-first order this defines an exact assignment of
+matrix tuples. The induced product of modules goes to the
+ordered product of crossings. These assertions hold also
+for successive vertical spaces with distinct parameters,
+grouped as a single vertical space.
+\end{lemma}
+
+\begin{proof}
+Fix adjacent horizontal positions $i,i+1$ and write
+$b=b_i$, $x=zY_i$, $y=zY_{i+1}$. The Bernstein relation gives
+\[
+ c(y)b-bc(x)=\gamma y\,\frac{c(y)-c(x)}{y-x}
+            =\gamma c(y)+c(x)c(y).
+\]
+The divided difference is the regular rational expression
+$\gamma/((1-x)(1-y))$. Multiplication on the right by $b$
+also gives $b c(x)b+c(x)c(y)b=c(y)$.
+Put $A=B_i$, $C=B_{i+1}$. The needed local equality is
+\[
+        (A+c(x))(C+c(y))A=(A+c(x))(C+c(y))b
+\]
+after imposing the output relation $C=b$ on the left of
+each term, moving $C$ past operators on $M$ first. Indeed
+use $ACA=CAC$ and $A^2=I+\gamma A$. The two sides reduce
+respectively to
+\begin{align*}
+ ACb+A\big(\gamma c(y)+b c(x)+c(x)c(y)\big)+c(y),\\
+ ACb+A c(y)b+b c(x)b+c(x)c(y)b .
+\end{align*}
+These agree by the two identities above. Factors to the
+right of this local pair commute with the input relation,
+and those to the left commute with the output relation.
+This proves descent. Naturality in $M$ gives exactness
+on matrix tuples.
+
+The Bernstein basis identifies the finite restriction of the
+affine induced module with induction of the finite restrictions.
+It identifies $W_{\mathrm{Ind}(M,N)}$ with $W_M\otimes W_N$.
+On representatives in the inducing subspace all $Y_i$ act
+within their assigned factor. The vertical register meets
+$N$ first and $M$ second, as required. For several vertical
+registers the actions on disjoint pairs commute, which gives
+the same product rule.
+\end{proof}
+
+Take the allowed letters to be the union of the progressions
+of the given $\xi_i$ and the vertical parameters to be the
+$z_j$ of Theorem~\ref{sq:hecke-main}. Every elementary
+coefficient is even at two, since for $t=c(x)$
+\[
+           c(xv^{2k})=\frac{t v^{2k}}
+                               {1-t(v^{2k}-1)/\gamma},
+           \qquad (v^{2k}-1)/\gamma\in\mathbb Z_{(2)}.
+\]
+Each simple affine module is a quotient of an induction of
+single letters, by a common eigenvector. Each single letter
+gives the ordered product of elementary crossings reducing
+to the identity. The induced product does too. In any
+horizontal invariant subspace one may take the saturated
+lattice and a basis adapted to it. Consequently on every
+nonzero simple image the crossing has a horizontal basis
+in which it reduces to the identity. This implies invertibility
+of the crossing and of its horizontally transposed inverse.
+In general the crossing is invertible by exactness and a
+composition series. We take a zero space to the zero class.
+
+Write $X_{ab}(k)$ for the image of $M_{ab}(k)$ at a fixed
+$\xi$, with all the vertical parameters in place.
+Its dimension is $D_{ab}$ by Lemma~\ref{sq:hecke-classes}.
+The classes for all $\xi$ commute and obey \eqref{sq:yangianT}
+by the preceding lemmas. Outside the hook they vanish. In
+particular for $p q=0$ the proof already follows by
+Propositions~\ref{sq:character} and~\ref{sq:rigidity}.
+
+\subsection{Extension by weighted traces}
+\label{sq:hecke-boundary}
+
+Assume $p,q>0$ and put $D=2^{pq}$. Consider one of the
+following two families at a time,
+\[
+ \begin{array}{lll}
+   Z_t(k)=X_{p,q+t}(k), & \delta=1,&
+                 g_*=\prod_{i\le p}g_i,\\
+   Z_t(k)=X_{p+t,q}(k), & \delta=-1,&
+                 g_*=\prod_{i>p}g_i .
+ \end{array}
+\]
+For $t\ge0$ these are actual crossings of horizontal dimension
+$D$. On the part $t\ge1$ the one-term boundary identity is
+\begin{equation}\label{sq:armclass}
+     Z_t(k) Z_t(k+\delta)=Z_{t+1}(k) Z_{t-1}(k+\delta).
+\end{equation}
+We will continue these relations in the rationalized
+Grothendieck ring. The essential point is that the continued
+classes are positive rational multiples of actual objects.
+
+For the diagonal operator $G=\operatorname{diag}(g_1,\ldots,g_d)$
+write $G_M$ for the action of $G^{\otimes n}$ on $W_M$.
+This is well defined since $G^{\otimes n}$ commutes with
+the finite Hecke action. It respects the exact functor and
+the product isomorphisms in Lemma~\ref{sq:balanced-lemma}.
+For $l\ge1$ take $l$ separate copies of the grouped vertical
+space $V$. Send $M$ to the matrix on $V^{\otimes l}$ given by
+\[
+    T_M(G)=\operatorname{Tr}_{W_M}
+        \big((G_M\otimes I)L_{M,V_l}\cdots L_{M,V_1}\big),
+\]
+where $L$ denotes the crossing with output restored to the
+original order. This assignment is additive in exact sequences
+and multiplicative. For the product rule, move all operators
+on the second horizontal factor past those on the first when
+the vertical copies differ, then take the two partial traces.
+At $G=I$ the entries record the traces of all length $l$ words
+in the vertical blocks.
+
+Let $A_t(k,G)=g_*^{-t}T_{M}(G)$ for the rectangle defining
+$Z_t(k)$. These matrices commute and satisfy
+\eqref{sq:armclass} in place of $Z$. All entries are polynomials
+in the $g_i$ of total degree $pq$, independently of $t$.
+Indeed the weight character of the corresponding $W_M$ is
+\begin{equation}\label{sq:diag-weight}
+       g_*^t \prod_{i\le p<j}(g_i+g_j).
+\end{equation}
+For the first arm separate the even and odd entries as in
+Section~\ref{sq:hook}. Writing $x,y$ for the two alphabets,
+the even shape contributes
+$(\prod_i x_i)^{q+t}s_\nu(x^{-1})$, while the odd part
+contributes $s_{\nu'}(y)$. The dual Cauchy identity gives
+\eqref{sq:diag-weight}. For the second arm, separating an even shape
+$\lambda\subseteq(q^p)$ gives directly
+\[
+ \sum_{\lambda\subseteq(q^p)}
+  s_\lambda(x)(\textstyle\prod_j y_j)^{p+t}
+  s_{\lambda'}(y^{-1})
+    =(\textstyle\prod_j y_j)^t\prod_{i,j}(x_i+y_j).
+\]
+All weights are counted positively, so the same monomial
+divides each matrix entry.
+
+\begin{lemma}\label{sq:trace-interpolation}
+For each $l$, $k$ and $s\ge1$ the matrices $A_{n!-s}(k,G)$
+converge coefficientwise over $\mathbb Q_2$ to a polynomial
+$A_{-s}(k,G)$ with rational coefficients. The resulting
+matrices satisfy \eqref{sq:armclass} for every integral $t$.
+\end{lemma}
+\begin{proof}
+For any positive rectangle of the two families, the surjection
+from the induced product of single letters preserves each
+horizontal weight space. The saturated lattice argument above
+can therefore be made with a weight basis, since the source
+lattice is the direct sum of its word-weight lattices. In that
+basis the crossing reduces to the identity and $G_M$ acts by
+the word weights. Consequently $A_t(k,G)$ has coefficients
+integral at two and reduces, for every $t\ge0$, to
+\[
+                   \prod_{i\le p<j}(g_i+g_j)\,I.
+\]
+Over $\mathbb Q(G)$ the matrices are invertible. The identity
+\eqref{sq:armclass} extends them uniquely as rational functions
+of $G$ to all integral $t$ by solving for the preceding layer
+of matrices.
+
+Take the integer ring $\mathcal O$ of a finite unramified
+extension of $\mathbb Q_2$ with sufficiently large residue
+field. Work at any tuple of units $g_i$ for which no even
+letter and odd letter have the same residue. The matrices
+are invertible over $\mathcal O$, also on the continued
+layers. For any $N$ the initial layers $A_0(k,G)$ and
+$A_1(k,G)$ are periodic in $k$ modulo $2^N$. To see this,
+keep fixed rational bases for their finite Specht modules
+and for $W_M$. Formula \eqref{sq:balanced} depends on $k$
+through the finitely many scalar functions
+$c(\xi z_j v^{2(k+h)})$ in the tableau basis. The formula
+after Lemma~\ref{sq:balanced-lemma} has unit denominator.
+For arbitrary precision one can choose a period by taking
+$v^{2k}$ modulo a sufficiently high power of two, allowing
+for division by $\gamma$ and the fixed changes of basis.
+
+Now take a common period in $k$ and reduce all matrices
+modulo $2^N$. On this finite set of positions, consecutive
+layers determine both the next and the previous layer by
+\eqref{sq:armclass}. All matrices are invertible. The resulting
+two-sided sequence is periodic in $t$, since a repeated pair
+propagates in both directions. Thus $A_{n!-s}(k,G)$ converges
+to the value of the rational continuation at this tuple,
+for every fixed $s$.
+
+For each $g_i$ choose $pq+1$ units of distinct residues,
+using disjoint residue sets for the two alphabets. Interpolate
+on their Cartesian product. The fixed degree bound shows
+coefficientwise convergence to a polynomial. At every allowed
+tuple of units it agrees with the rational continuation, by
+the same periodicity argument. Such tuples are Zariski dense.
+A rational function over $\mathbb Q$ which is polynomial
+after extending scalars has its polynomial coefficients in
+$\mathbb Q$, by clearing its denominator and comparing
+coefficients. This proves the assertion, including the
+identities after specializing $G$ to $I$ where direct matrix
+division might have failed.
+\end{proof}
+
+\begin{lemma}\label{sq:trace-descent}
+Suppose a tuple of matrices on a $D$-dimensional
+$\mathbb Q_2$-space has rational traces on all words.
+Its traces are realized by a positive rational multiple of
+a matrix tuple over $\mathbb Q$. If the associated crossing
+and its horizontally transposed inverse are invertible, the
+rational tuple can be taken with these same properties.
+\end{lemma}
+\begin{proof}
+Take the finite-dimensional image algebra and quotient by
+its radical. In characteristic zero the radical is precisely
+the kernel of the trace pairing. Indeed after scalar extension
+to an algebraic closure the semisimple quotient is a product
+of full matrix algebras. Each occurs in the given module with
+positive multiplicity by faithfulness, and the pairing there
+is the corresponding positive integer multiple of matrix
+trace pairing.
+
+Choose a basis of the quotient over $\mathbb Q_2$ consisting
+of word images. Its Gram matrix is rational and nonsingular.
+Pairing with the basis shows that all word images have rational
+coordinates. Thus their rational span is a semisimple
+$\mathbb Q$-algebra whose scalar extension is the quotient,
+and the given trace restricts to a rational functional.
+Over $\overline{\mathbb Q}$ the multiplicities on its split
+matrix blocks are nonnegative integers. Indeed this can be
+checked after embedding $\overline{\mathbb Q}$ into
+$\overline{\mathbb Q}_2$. Galois conjugate blocks have equal
+multiplicities by rationality of the trace and independence
+of the block traces. The simple rational module on each
+rational component has a common positive multiplicity on
+the split blocks in its orbit. Dividing by these multiplicities
+and clearing denominators realizes the given trace by a
+positive rational multiple of a rational tuple. Invertibility
+of both indicated matrices passes to composition factors,
+as is seen in block triangular form, and thus to the chosen
+rational tuple by scalar extension.
+\end{proof}
+
+Apply the interpolation lemma for all word lengths at $G=I$.
+For fixed $k,s$ take the crossings $Z_{n!-s}(k)$ in the
+integral bases above. By compactness a subsequence converges
+over $\mathbb Z_2$ to a crossing still reducing to the identity.
+All its word traces are the rational limits just obtained.
+Lemma~\ref{sq:trace-descent} defines a class $Z_{-s}(k)$ of
+dimension $D$ in $\mathcal R_V\otimes\mathbb Q$. Here a
+positive rational multiple refers to the class, so that
+its trace and dimension scale together. Equality of word
+traces detects these rationalized classes by the finite
+image algebra argument. The product rule for the traces
+therefore proves \eqref{sq:armclass} for all integers.
+Commutativity with all other rectangles and continued classes
+follows in the same way, taking limits of commuting trace
+matrices. The actual objects representing rational multiples
+of these classes commute already in $\mathcal R_V$, since
+the simple basis makes this group torsion-free.
+
+Apply Proposition~\ref{sq:character} to the rectangles and
+the actual objects representing the continued classes, and
+extend $f$ rationally. The continued values are positive and
+at most $D$, by Lemma~\ref{sq:trace-descent} and the dual
+bound. For the original rectangles put
+\[
+      x_{ab}(2k+b-a)=f(X_{ab}(k)).
+\]
+They are between $1/D_{ab}$ and $D_{ab}$ and satisfy
+\eqref{sq:T}. On the first arm assign the coordinate
+$n=2k+q+t-p$, and on the second $n=2k+q-p-t$. The logarithmic
+deficits $\log(D/f(Z_t(k)))$ then satisfy the full wave
+equation by \eqref{sq:armclass}. Proposition~\ref{sq:rigidity}
+gives equality with dimension everywhere. In particular the
+product of the prescribed single-row objects has full strip
+value, as do all its powers. The grid comparison following
+Lemma~\ref{sq:hecke-classes} proves the grouped statement.
+
+For a single crossing write $t=c(t/(\gamma+t))$ unless
+$t=0,-\gamma$. The two remaining cases are $PB,PB^{-1}$,
+covered by Corollary~\ref{sq:centralizer}. This completes
+the proof of Theorem~\ref{sq:hecke-main}.
+
+\section{A test by a rational family of local matrices}
+\label{sq:rll}
+
+The preceding construction can be used without specifying
+any operators on pairs of vertical registers. We state an
+identity to check on just two horizontal registers and one
+vertical register. In particular the vertical space may be
+an arbitrary representation space.
+
+Let $p,q\ge0$ be integers with $p+q\ge2$. Set
+$H=\mathbb Q^{p+q}$, let $V$ have dimension $m\ge1$ and let
+$B=B_{p,q}$ be the ordered-basis model in
+Section~\ref{sq:hecke}. We allow also $v=1$ in its definition.
+Set
+\[
+ \begin{array}{c|cc}
+    &\sigma(x)&\kappa(x,y)\\ \hline
+ v=1 &x+1 &1/(x-y)\\
+ v\ne\pm1 &v^2x &(v-v^{-1})y/(x-y).
+ \end{array}
+\]
+All spectral parameters are rational. In the second line $v$
+is a rational unit at two and all parameters are nonzero.
+
+\begin{theorem}\label{sq:rll-test}
+Suppose $L(x)\in\mathrm{End}_{\mathbb Q}(H\otimes V)\otimes_{\mathbb Q}\mathbb Q(x)$
+satisfies the identity
+\begin{equation}\label{sq:RLL}
+ L_{13}(x)L_{23}(y)(B_{12}+\kappa(x,y)I)
+ = (B_{12}+\kappa(x,y)I)L_{13}(y)L_{23}(x).
+\end{equation}
+Take any finite list of rational parameters $\xi_i$ in the
+stated domain and their full
+orbits under $\sigma$. Assume throughout these orbits that
+$L$ is regular and both $L$ and $(L^{-1})^{t_H}$ are
+invertible. If $pq>0$, assume in addition that $L$ reduces
+to the identity at two throughout these orbits. Then every
+ordered product of these crossings, using the same vertical
+register and separate horizontal registers, has full strip
+value under every translation-invariant rational preflat.
+Thus for a product of $r$ crossings,
+\[
+                   F_\square=2r\log(p+q)+2\log m .
+\]
+\end{theorem}
+
+\begin{proof}
+For $v\ne\pm1$ use $\widehat{\mathcal H}_n$ as above.
+For $v=1$ use the degenerate affine Hecke algebra, with
+$b_i$ the adjacent transpositions, the $Y_j$ commuting,
+$Y_{i+1}b_i-b_iY_i=1$ and the same distant commutations.
+For an affine module $M$ in the specified orbits form the
+same $W_M$ and on the unbalanced space take the product
+\[
+             L_{1,V}(Y_1)\cdots L_{n,V}(Y_n).
+\]
+It descends to $W_M\otimes V$. Indeed put $x=Y_i$,
+$y=Y_{i+1}$, $b=b_i$ and $D(x,y)=L_{i,V}(x)L_{i+1,V}(y)$.
+Moving $b$ left through the scalar functions of $x,y$
+by the Bernstein relation gives
+\[
+  D(x,y)b=bD(y,x)-\kappa(x,y)(D(x,y)-D(y,x)).
+\]
+This is regular at $x=y$ by the divided difference.
+In the output quotient replace the leftmost $b$ by $B_i$.
+The resulting expression is $D(x,y)B_i$ by
+\eqref{sq:RLL}, proving the required relation.
+The induction and exactness assertions of
+Lemma~\ref{sq:balanced-lemma} follow by the same restriction
+to the inducing subspace.
+
+For clarity, the word-character proof for the additive case
+uses the following elementary facts. The evaluation module
+of a straight shape has
+$Y_j=\xi+k+\sum_{a<j}(a\,j)$, hence the prescribed tableau
+contents by Young's seminormal form. The Bernstein basis
+and the shuffle filtration are unchanged. One can check the
+basis by moving the $Y$'s to one side, then using the
+polynomial action
+\[
+        Y_i=x_i,\qquad
+        b_i=s_i-\partial_i,\qquad
+        \partial_i=\frac{1-s_i}{x_i-x_{i+1}},
+\]
+where $s_i$ interchanges the variables. These operators
+satisfy the displayed relations and the braid relations by
+expansion. Over rational functions the coefficient of each
+permutation in its own reduced word is nonzero and all other
+terms have smaller length, giving independence.
+
+The equal-letter principal series is simple also in this
+case. For a repeated letter $a$ use the coinvariant algebra
+of $S_n$ in the variables $x_i-a$, of dimension $n!$.
+The operators descend since the defining ideal is generated
+by positive-degree homogeneous symmetric polynomials in
+these variables. A submodule is stable under $\partial_i$
+because $1-b_i=(1+x_i-x_{i+1})\partial_i$ and the factor
+in parentheses is a unit. A nonzero element of least
+possible degree in the submodule must be killed by all
+$\partial_i$, since they lower degree. It is then invariant
+under all permutations, hence constant by averaging a
+representative in the polynomial ring. Multiplication by
+polynomials generates the entire space. This simple module
+is a quotient of the equal-letter principal series and has
+its full dimension $n!$. Thus the suffix argument of
+Lemma~\ref{sq:affine-T} and its determinant proof apply
+unchanged.
+
+Each simple module is a quotient of an induction of letters.
+The required invertibility properties pass from the factors
+to their product and to its horizontal subquotients.
+For the product this uses that the partial transpose on the
+horizontal spaces leaves the order of the vertical operators
+unchanged when the horizontal factors are disjoint. For
+subquotients it follows by block triangularity. The resulting
+rectangles therefore satisfy all the hypotheses used for
+$pq=0$.
+
+If $pq>0$ the same weight-preserving lattices and weighted
+trace construction apply. For periodicity of the two initial
+layers note that the orbit of each $\xi$ has compact closure
+in $\mathbb Q_2$. A rational matrix entry integral along the
+orbit has no pole in its closure, since a pole would make it
+unbounded on the orbit. Uniform continuity on this closure
+gives periodicity to every fixed precision, using the periods
+of the translations or unit multiplications modulo powers
+of two. The fixed basis changes for the two layers cost
+only a fixed increase of precision. Hence the argument of
+Section~\ref{sq:hecke-boundary} applies in full. This proves
+maximality for all the indicated products.
+\end{proof}
+
+For example, let $p=d,q=0,v=1$ and let
+$\pi:\mathfrak{gl}_d\to\mathrm{End}(V)$ be any rational
+representation with a common lattice preserved by the matrix
+units. Put
+\[
+       A=\sum_{i,j}E_{ij}\otimes\pi(E_{ji}),\qquad
+       L(x)=I-A/x .
+\]
+The commutator relations give
+$[A_{13},A_{23}]P_{12}=A_{23}-A_{13}$, which is
+\eqref{sq:RLL} after expansion. For $\xi\in\mathbb Q\setminus\mathbb Z$
+take a prime dividing its reduced denominator. Then
+$L(\xi+k)$ reduces to the identity at that prime for all
+$k\in\mathbb Z$, proving both invertibilities. This applies
+in particular to exterior powers and symmetric powers with
+their usual integral bases. Products on separate vertical
+spaces with independent rational shifts of $x$ still satisfy
+\eqref{sq:RLL}, by commuting disjoint factors. Choose the
+orbits so the shifted parameters satisfy the hypotheses in
+each factor, as happens when every shifted parameter lies in
+$\mathbb Q\setminus\mathbb Z$. The same conclusion holds for
+any common invariant vertical subquotient of the matrix family,
+by triangularity.
+
+\section{A sharp threshold for the allowed spectral shifts}
+\label{sq:orbits}
+
+The square test for $I+2P$ already follows from
+Theorem~\ref{sq:main}. We now determine exactly when the
+composition-factor inequalities alone prove it, if the
+auxiliary crossings are restricted to a prescribed set of
+shifts and their iterated duals. This distinction matters even
+in dimension three.
+
+Work with $H=V=\mathbb Q^d$, $d\ge3$. Fix a rational $a$ with
+even reduced denominator and put
+\[
+ U_s(z)=I+\frac{\Omega}{z+s},\qquad
+ W_s(z)=I-\frac{P}{z+s}\qquad(s\in a+\mathbb Z).
+\]
+Here the horizontal spaces are the vector and covector
+representations, respectively, in their standard bases.
+Unspecified evaluation is at $z=0$. For $a=-1/2$ we have
+$W_{-1/2}(0)=I+2P$. Use the horizontal duality
+\[
+       \mathcal D X=(X^{-1})^{t_H},\qquad
+       \mathcal D^{-1}X=(X^{t_H})^{-1}.
+\]
+For a nonempty set $S\subseteq\mathbb Z/d\mathbb Z$, start
+with one $W_s(0)$ for each residue $s-a$ in $S$, and with
+every horizontal line, that is, every $G\in\mathrm{GL}(V)$
+on a one-dimensional horizontal space. Allow products,
+direct sums, horizontal subquotients and both dualities.
+Write $\mathcal C_S$ for the resulting collection up to
+horizontal isomorphism. Let $\Gamma_S$ have vertex set
+$\mathbb Z/d\mathbb Z$ and edges $\{j-1,j\}$ for $j\in S$.
+For an allowed $s$, write $l_s$ for the number of vertices
+in the connected component of its edge.
+
+Restrict \eqref{sq:certificate} to simple classes in
+$\mathcal C_S$ and use the smaller terminal costs $b_i$ of
+Section~\ref{sq:oblique-certificates}. Denote the infimum
+of the resulting $A+B$ by $c_S(X)$. These are horizontal
+certificates at a fixed vertical register, without passing
+to a vertical quotient.
+
+\begin{theorem}\label{sq:shift-threshold}
+For every $s\in a+\mathbb Z$ with $s-a\bmod d\in S$,
+\[
+ \log(d/l_s)\ \le\ c_S(W_s(0))\ \le\ \log(d/2).
+\]
+The infimum is zero precisely when $|S|\ge d-1$. In that
+case it is zero even with the original costs $\log d_i$.
+For a single residue class it is exactly $\log(d/2)$.
+\end{theorem}
+
+Thus for $d=3$ the cost for $I+2P$ and its duals is
+$\log(3/2)$, even with arbitrary changes of vertical basis
+available as line factors. Adjoining $W_{1/2}(0)=I-2P$
+reduces the infimum to zero. The positive cost concerns the
+specified inequalities. The preflat itself takes the full
+value in both cases.
+
+\subsection{Recovering a rational family from a single crossing}
+
+With the ordinary Yangian convention of
+Section~\ref{sq:yangian}, $U_s$ and $W_s$ are precisely the
+shifted vector and covector evaluation matrices. Direct
+inversion gives
+\begin{equation}\label{sq:shift-dual}
+ \mathcal D U_s(z)=W_{s+d}(z),\qquad
+ \mathcal D W_s(z)=\big(1-(z+s)^{-2}\big)^{-1}U_s(z).
+\end{equation}
+All scalar factors and matrices involved at integral $z$ are
+invertible. Duality reverses the product since the horizontal
+spaces are distinct. A block triangular matrix stays block
+triangular, with the flag reversed under transposition.
+Consequently duals of subquotients are subquotients of duals,
+and all stated operations are defined. Scalar lines in
+\eqref{sq:shift-dual} permit all $s$ in the indicated residues.
+
+Let $T(z)$ be a word in the indicated $U_s,W_s$. Pushing a
+line $G$ past one factor only changes its horizontal basis.
+Indeed, conjugation in $V$ by $G$ acts on $\Omega$ as
+horizontal conjugation by $G^t$, and on $P$ as horizontal
+conjugation by $G^{-1}$. Thus every simple class in
+$\mathcal C_S$ occurs as a subquotient of a word $T(0)G$.
+This follows by induction, using exactness of products and
+the composition series of a direct sum. For a nonsimple
+subquotient of a sum, the same assertion holds factor by factor.
+
+For every $n\ge0$, $\mathcal D^{2n}$ on this word gives a
+nonzero scalar times $T(nd)G$, in the original horizontal
+basis. The same statement holds on a given invariant flag with
+the induced blocks, since the double dual restores the flag.
+In particular a horizontal invariant subspace at zero is
+invariant for $T(nd)G$ for every $n$. The entries are rational
+functions, so invariance holds identically, also after removing
+$G$. Taking Laurent coefficients at infinity gives a Yangian
+submodule. Conversely a Yangian submodule is invariant at
+every regular value by rationality. The argument applies to
+quotients over either $\mathbb Q$ or $\mathbb C$.
+
+Suppose two such subquotients are isomorphic at zero by a
+horizontal basis change. Apply $\mathcal D^{2n}$ to this
+isomorphism. The same basis change relates the two matrices
+at $nd$ up to nonzero scalars. All minors of order two
+expressing proportionality of their vectors of entries
+therefore vanish identically in $z$. At infinity the leading
+matrices are $I\otimes G$ and $I\otimes G'$, so $G,G'$ are
+proportional. After removing the lines, the two series matrices
+are related by the given basis change and multiplication by a
+common scalar series with constant term one.
+
+It follows that any additive and multiplicative Yangian
+character invariant under such scalar twists gives a
+well-defined character on these classes. To check multiplication
+on two subquotients, move the first line past the second word,
+using horizontal conjugation by the ordinary action of
+$G^t$ on the vector and covector factors. This action preserves
+every Yangian flag. Indeed the coefficients of $z^{-1}$
+give the diagonal $\mathfrak{gl}_d$-action, which integrates
+on these tensor spaces. After extension of scalars to $\mathbb C$,
+connectedness of $\mathrm{GL}_d(\mathbb C)$ gives invariance of
+the flag, which descends to the action of rational matrices.
+Hence the resulting subquotient is the Yangian tensor product
+up to a change of horizontal basis.
+The statement for sums and composition factors follows by
+additivity.
+
+\subsection{A character supported on a connected component}
+
+For completeness we describe the relative character that we
+use. For $0\le i\le d$ let $A_i(z)$ be the leading principal
+quantum minor of order $i$ of the series matrix, with arguments
+$z,z-1,\ldots,z-i+1$, and $A_0=1$. Their coefficients commute
+by centrality in the nested Yangians. On each joint generalized
+eigenspace use the same notation for eigenvalue series, and put
+\[
+ \lambda_i(z)=\frac{A_i(z+i-1)}{A_{i-1}(z+i-1)}.
+\]
+Each such space contributes the tuple
+$(\lambda_i/\lambda_{i+1})_{1\le i<d}$ as many times as its
+dimension. Let $\chi$ be the formal sum of these tuples,
+with componentwise multiplication of tuples. A common scalar twist cancels from the ratios.
+
+The character is additive by simultaneous triangularization.
+To see multiplicativity, use the coproduct formula for quantum
+minors \cite[Propositions~2.12 and 2.14, Theorem~2.18]{sqMol}.
+The term with intermediate set $\{1,\ldots,i\}$ is
+$A_i(z)\otimes A_i(z)$. Each other term strictly raises the
+first ordinary weight in dominance order, since its weight
+is the difference between the sum of the first $i$ coordinate
+weights and the sum over a different $i$-element set.
+The matrices are therefore simultaneously block triangular,
+with the asserted products on the diagonal. This also proves
+multiplicativity when some eigenspaces have nontrivial
+nilpotent parts.
+
+Let $Y_{i,b}$ denote the tuple with $(z+b+1)/(z+b)$ in
+position $i$ and ones elsewhere, with $Y_{0,b}=Y_{d,b}=1$.
+The variables with $1\le i<d$ are multiplicatively independent.
+Indeed, a finite product giving one would have exponents
+constant along each coset modulo $\mathbb Z$ by cancellation
+of poles and zeros, hence zero. The two characters are
+\begin{equation}\label{sq:two-chars}
+ \chi(U_s)=\sum_{j=1}^d\frac{Y_{j,s+j-1}}{Y_{j-1,s+j-1}},
+ \qquad
+ \chi(W_s)=\sum_{j=1}^d\frac{Y_{j-1,s-1}}{Y_{j,s}}.
+\end{equation}
+Indeed $A_i$ on the $j$th basis vector has eigenvalue one
+when $j>i$. For $j\le i$ the values are respectively
+$1+1/(z+s)$ and $1-1/(z+s-i+1)$, by evaluating on the
+highest vectors $e_1$ and $e_i^*$ for the first $i$ indices
+and using centrality. Substitution gives \eqref{sq:two-chars}.
+Every monomial in a subquotient occurs in the character of
+its word, so only $b\in a+\mathbb Z$ are needed.
+
+Assume now that $\Gamma_S$ is disconnected. Its components
+are paths, possibly single vertices. Orient the paths by the
+edges $j-1\to j$ and let $h(x)$ count the steps from the
+initial vertex to $x$. Define
+\[
+ \gamma(x,y)=
+ \begin{cases}
+ 0 & \text{if $x,y$ are in the same component},\\
+ 1+h(x)+h(y)&\text{otherwise}.
+ \end{cases}
+\]
+Write $\bar b=b-a\bmod d$. Give $Y_{i,b}$ degree
+$\gamma(\bar b-i,\bar b)$, and extend linearly to the
+exponents of monomials. The two omitted endpoint variables
+indeed have degree zero.
+
+In the $j$th term of $\chi(W_s)$ the degree is
+\[
+ \gamma(\bar s-j,\bar s-1)-\gamma(\bar s-j,\bar s).
+\]
+This is zero when $\bar s-j$ lies on the path of the edge
+and $-1$ otherwise. For $\chi(U_s)$ one gets
+$\gamma(\bar s-1,\bar s+j-1)-\gamma(\bar s,\bar s+j-1)$,
+with the same alternatives. All monomials in the entire
+collection thus have nonpositive degree. Counting just those
+of degree zero with multiplicity gives an additive,
+multiplicative integer $N$, with
+\begin{equation}\label{sq:orbit-wt}
+             N(W_s(0))=N(U_s(0))=l_s.
+\end{equation}
+
+We check that this count is positive on every nonzero
+object and at least two in dimension at least two. Work
+first on a complex simple factor. By the ordinary Yangian
+highest-weight theorem and Drinfeld's classification
+\cite[Theorems~2.3 and 2.12]{sqMolRep}, the highest vector
+has diagonal series $h_i(z)$ with
+\[
+   \frac{h_i(z)}{h_{i+1}(z)}=\frac{P_i(z+1)}{P_i(z)}
+\]
+for monic polynomials $P_i$. This is its tuple for $\chi$,
+by evaluating the leading minors. The resulting monomial has
+only nonnegative exponents. Its degree is therefore zero,
+and each variable occurring in it has degree zero.
+
+Apply the permutation reversing the basis to the highest
+vector, using the ordinary $\mathrm{GL}_d$-action. The leading
+minors on the resulting vector have the eigenvalues of the
+trailing minors on the original vector. Indeed the two order
+reversals of the minor indices contribute equal signs.
+The eigenvalue of the trailing minor of order $i$ is
+$\prod_{j=1}^i h_{d-i+j}(z-j+1)$ by triangularity. Taking
+the prescribed ratios gives in position $i$
+\[
+                 \frac{h_{d+1-i}(z+i)}{h_{d-i}(z+i)}.
+\]
+Thus each $Y_{r,b}$ of the highest monomial is replaced by
+$Y_{d-r,b+d-r}^{-1}$. This interchanges the two endpoints
+modulo $d$, so the new monomial also has degree zero. The
+two are distinct unless all $P_i$ are constant, in which
+case uniqueness of the simple highest-weight module gives
+the one-dimensional scalar twist of the trivial module.
+Summing over complex factors proves the bounds also for
+rational objects.
+
+In particular $0\le\log(d_i/N(S_i))\le b_i$ for all simple
+classes. Here $S_i$ denotes a simple representative, as in
+Section~\ref{sq:entropy}. Multiplicativity makes these
+coordinates feasible in the inequalities of
+Theorem~\ref{sq:entropy-criterion}. Hence every allowed
+certificate for $W_s(0)$ costs at least $\log(d/l_s)$ by
+\eqref{sq:orbit-wt}. In all cases $W_s(0)$ is simple, since
+its blocks generate the full horizontal matrix algebra, and
+it reduces to the identity at two. Taking no pairs gives
+the upper bound $\log(d/2)$.
+
+\subsection{Filling a missing residue}
+
+Suppose $|S|\ge d-1$. We can take $d-1$ consecutive shifts
+$s,s+1,\ldots,s+d-2$. On the alternating horizontal subspace
+of $n$ consecutive covector factors, with $t=z+s$, one has
+\begin{equation}\label{sq:consecutive-wedge}
+ \prod_{j=1}^n\left(I-\frac{P_{j,V}}{t+j-1}\right)
+   = I-\frac1t\sum_{j=1}^n P_{j,V},
+\end{equation}
+where the factors are written from left to right. To prove
+this, apply induction to the last $n-1$ factors, then use
+$P_{1,V}P_{j,V}=P_{j,V}P_{1,j}$ for $j>1$ and
+$P_{1,j}=-I$ on alternating tensors. The sum on the right
+preserves this subspace.
+
+For $n=d-1$ the ordinary identification
+$\bigwedge^{d-1}H^*\simeq H\otimes\det^{-1}$ sends the
+action of $E_{ij}$ to $E_{ij}-\delta_{ij}I$. Hence
+\eqref{sq:consecutive-wedge} gives
+$(1-1/t)U_{s-1}(z)$. This supplies the missing residue by
+\eqref{sq:shift-dual}. The collection now contains $U_k(0)$
+for every $k\in a+\mathbb Z$.
+
+For each $1\le h<d$ use $n=d-h$ in
+\eqref{sq:consecutive-wedge} with initial shift $k+1$.
+Under $\bigwedge^{d-h}H^* \simeq \bigwedge^h H\otimes\det^{-1}$
+the same calculation gives the column evaluation of height
+$h$ at shift $k$, up to a scalar line. Height $d$ is
+already a line. The determinant formula of
+Section~\ref{sq:yangian} expresses every rectangle on this
+shift coset as an integral linear combination of products of
+these columns. Independence of simple classes in
+$\mathcal R_V$ puts all its simple constituents in $\mathcal C_S$.
+
+Finally let $\varphi$ be any admissible weight for the original
+costs on this collection. Proposition~\ref{sq:character}
+applies with $\nu$ replaced by $\varphi$ on the subring
+spanned by these simple classes. Products have nonnegative
+structure constants there, and the duals needed for the
+lower bound are present. For a rectangle of dimension $D$, summing the lower
+bound over its constituents gives at least $1/D$. Use the
+commuting rectangle classes in that proposition and then Proposition~\ref{sq:rigidity} with
+$p=d,q=0$. Exactly as in Section~\ref{sq:yangian}, we obtain
+$\varphi=\dim$ on all rectangles. In particular this holds on the
+column of height $d-1$ at $k=s-1$, whose evaluation equals
+$(1+1/(s-1))W_s(0)$ up to horizontal isomorphism. Multiplying
+by a line leaves $\varphi$ unchanged, by submultiplicativity
+for the line and its inverse. Thus $\varphi(W_s(0))=d$ for every $s$.
+The compactness and duality argument of
+Theorem~\ref{sq:entropy-criterion} on the same subring gives
+infimum zero. This proves Theorem~\ref{sq:shift-threshold}.
+
+\begin{corollary}\label{sq:extra-transposition}
+Take $a=-1/2$. Suppose in addition that one allows horizontal
+partial transposition by itself as an operation on auxiliary
+crossings. The certificate infimum for any of the starting
+crossings is zero precisely when
+\[
+                   |S\cup(1-S)|\ge d-1.
+\]
+The same statement holds with vertical partial transposition
+instead. The minimum possible size of $S$ is then
+$\lfloor d/2\rfloor$, including when the residue zero is
+required. In particular $I+2P$ alone suffices in dimension
+three under either enlarged rule.
+\end{corollary}
+\begin{proof}
+Either partial transpose exchanges $W_s$ with $U_{-s}$,
+sending $\bar s$ to $1-\bar s$. Together with
+\eqref{sq:shift-dual} this supplies all the indicated residues.
+Conversely every object in $\mathcal C_{S\cup(1-S)}$ is a
+subquotient of a finite direct sum of words in the generators,
+their dual iterates and lines. This follows by exactness, since
+duality reverses flags. Horizontal partial transpose preserves
+the order of products and reverses horizontal flags. Vertical
+partial transpose reverses the product order up to permuting
+horizontal factors and preserves horizontal flags. Both take
+lines to lines and words to invertible words. Thus both
+operations stay inside this collection, and the criterion
+follows from Theorem~\ref{sq:shift-threshold}. The involution
+$j\mapsto1-j$ has $\lfloor d/2\rfloor$ two-element orbits
+and at most one fixed point. Choosing a member of each
+two-element orbit suffices, and fewer choices cover at most
+$d-2$ residues.
+\end{proof}
+
+The extra operation changes which auxiliary matrices may be
+used. The proof does not assume that the preflat is invariant
+under reflection or that the two crossings have equal value.
+
+\section{A second prime and the limits of finite certificates}
+\label{sq:delay}
+
+There is a dense family of lifts for which the criterion of Section~\ref{sq:entropy} requires auxiliary crossings with bad reduction
+at a second prime. We quantify this obstruction even when
+one incorporates the elementary binary lower bound on the
+remaining simple factors.
+
+Fix a vertical space $V=\mathbb Q^d$ in its given basis,
+where $d\ge3$. Fix a prime $\ell$. Call a horizontal object
+\emph{regular at $\ell$} if, after a horizontal change of
+basis and multiplication by a rational scalar, the crossing
+is integral at $\ell$ with invertible reduction. Products and
+horizontal subquotients preserve this property, by taking
+tensor product lattices and saturated sublattices.
+
+For a crossing $Z$ over a field, let $Z^{[m]}$ be the strip
+map with one horizontal register $K$ passing in order through
+$m$ separate vertical registers. Use the output order with
+the vertical registers first. We say that $Z$ has delay at
+least $m$ if, for $U=V^{\otimes m}$, there are isomorphisms
+\[
+        A:K\longrightarrow U\otimes W,\qquad
+        B:W\otimes U\longrightarrow K
+\]
+such that
+\begin{equation}\label{sq:delay-factor}
+        Z^{[m]}=(I_U\otimes B)(A\otimes I_U).
+\end{equation}
+Thus all $m$ vertical outputs are obtained before the $m$
+vertical inputs are used. The condition holds at $m=0$.
+It implies that $d^m$ divides $\dim K$. The ordinary flip
+has delay one.
+
+\begin{lemma}\label{sq:delay-stable}
+Delay at least $m$ passes to every horizontal subquotient.
+The product of two crossings of delays at least $a$ and $b$
+has delay at least $a+b$.
+\end{lemma}
+
+\begin{proof}
+For a horizontal invariant subspace $S\subset K$, the strip
+takes $S\otimes U$ onto $U\otimes S$, by invertibility.
+Consequently
+\[
+                   A(S)\otimes U=U\otimes B^{-1}(S).
+\]
+This forces $A(S)=U\otimes W_S$ and
+$B^{-1}(S)=W_S\otimes U$ for the same subspace $W_S$ of $W$.
+Indeed contracting the last factor against all functionals
+gives the first identity, then contracting the first factor
+gives the second. Restricting to $W_S$ or passing to
+$W/W_S$ proves the first assertion.
+
+For $XY$ the vertical register meets $Y$ first. Take the
+delays to be $a$ for $X$ and $b$ for $Y$. Split $a+b$
+columns after column $b$. Use the first isomorphism of
+\eqref{sq:delay-factor} for $Y$ to supply its first $b$
+outputs from $K_Y$. Run $X$ on these $b$ registers, then
+apply the first isomorphism for $X$ to its resulting
+horizontal register. This produces all $b+a$ outputs and
+the two residual spaces, using only the two original
+horizontal registers. The second isomorphism for $Y$ now
+uses the first $b$ inputs. Run $Y$ on the last $a$ inputs
+and pass its outputs into the second isomorphism for $X$.
+Every step is invertible. The two groups of steps give
+\eqref{sq:delay-factor} for $XY$, up to the indicated
+ordering of residual registers.
+\end{proof}
+
+For a simple class $i$ regular at $\ell$, let $\tau_i$ be
+the greatest delay among all the allowed reductions. The
+dimension bound makes this finite. Put $\tau_i=0$ for all
+other classes. If $a,b$ are regular then
+\begin{equation}\label{sq:delay-monotone}
+        \tau_i\ge\tau_a+\tau_b
+             \qquad (i\in\operatorname{supp}p_{ab}).
+\end{equation}
+Indeed choose maximizing lattices for the two factors and
+use their tensor product. A rational composition series
+induces a filtration of the reduced space with the same
+successive dimensions by saturation. The reduced quotients
+need not be simple. Lemma~\ref{sq:delay-stable} applies to
+them directly.
+
+\begin{theorem}\label{sq:second-prime}
+Suppose $X$ is on $\mathbb Q^d\otimes V$ and reduces to the
+flip at $\ell$. Then $X$ is horizontally simple. In any word
+$Y_0XY_1\cdots XY_n$ with every $Y_i$ regular at $\ell$,
+the dimension of every rational horizontal composition factor
+is divisible by $d^n$.
+
+Restrict the pairs in \eqref{sq:certificate} to classes regular
+at $\ell$. The infimum of the certificate costs is exactly
+$\log d$. If one replaces the final costs $\log d_i$ by
+$\max(0,\log(d_i/2))$, the restricted infimum is exactly
+$\log(d/2)$. The latter conclusion is unchanged if that
+replacement is made only on classes admitting identity
+reduction at two, provided $X$ itself admits such a reduction.
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{sq:delay-stable} to the given reductions,
+then to the successive quotients of a saturated filtration.
+This proves divisibility and hence simplicity in dimension
+$d$. In particular $\tau_X=1$. In the notation of
+\eqref{sq:certificate}, \eqref{sq:delay-monotone} yields
+\[
+                  \sum_i\rho_i\tau_i\ge1.
+\]
+For every class $\log d_i\ge\tau_i\log d$. Also
+$\max(0,\log(d_i/2))\ge\tau_i\log(d/2)$, by separating
+$\tau_i=0$ from $\tau_i\ge1$. Since entropy costs are
+nonnegative, these inequalities give the claimed lower
+bounds. The choice of no pairs attains both.
+\end{proof}
+
+More quantitatively, let $M$ be the sum of
+$r_{ab}(\tau_a+\tau_b)$ over the pairs with exactly one
+regular class. Without restricting the pairs,
+$\sum_i\rho_i\tau_i\ge1-M$. Thus even with the reduced
+final costs every certificate has cost at least
+$\max(0,1-M)\log(d/2)$. In particular a sequence of
+certificates of vanishing cost must have $\liminf M\ge1$.
+
+Take $\ell=3$. The family
+\[
+            X=3I+4P+6T,\qquad T\in M_{d^2}(\mathbb Z)
+\]
+is Zariski dense in matrix space, reduces to $I$ at two and
+to $P$ at three. This obstruction already occurs for a
+ternary alphabet. It is specific to the restricted certificates.
+For example, $T=0$ gives a maximal crossing by
+Theorem~\ref{sq:main}, with $t=4/3$ after rescaling.
+
+\begin{corollary}\label{sq:no-fixed-pool}
+No fixed finite family of rational auxiliary crossings suffices
+to certify all ternary lifts by \eqref{sq:certificate}, even with
+the reduced terminal costs, if the allowed objects are generated
+from that family and the input by products, direct sums,
+horizontal subquotients, changes of horizontal basis and scalar
+rescalings.
+\end{corollary}
+\begin{proof}
+Choose an odd prime at which all the finitely many auxiliary
+crossings are regular. Take an integral lift of $I$ at two and
+of $P$ at this prime by the Chinese remainder theorem.
+Every simple factor of every generated object is regular at
+that prime. This follows by induction using exactness of the
+product and the stability under subquotients. Thus
+Theorem~\ref{sq:second-prime} applies.
+\end{proof}
+
+There is also a quantitative version. Let $N>1$ be any squarefree
+odd integer. For a lift congruent to $P$ modulo $N$,
+represent each simple class in a certificate by a rational
+matrix, then rescale that matrix to a primitive integral
+matrix $T_i$. Set
+$\lambda_i=\lfloor\log_d d_i\rfloor$ and
+$H_i=\log|\det T_i|$. For a certificate of cost $C$, even
+using the reduced terminal costs, one has
+\[
+ \sum_{a,b}r_{ab}\big(\lambda_a H_b+\lambda_b H_a\big)
+       \ \ge\ \left(1-\frac{C}{\log(d/2)}\right)\log N .
+\]
+Indeed at each prime dividing $N$ the mixed-pair bound gives
+$M\ge1-C/\log(d/2)$. The regular member of a mixed pair
+has delay at most its $\lambda_i$, and the determinant of the
+other member is divisible by that prime. Sum the bounds with
+weights $\log\ell$ over all primes $\ell\mid N$.
+
+\section*{Acknowledgment}
+
+I brought Zhaoyi Li's paper on the binary square test to
+Astra, an AI assistant from OpenAI, and asked Astra to study
+arithmetic tensor geometry, consult the original OpenAI papers
+and seek a stronger result. Astra identified Eto's Problem~7.13,
+developed the mathematical arguments, wrote and ran the finite
+checks, reviewed the sources and drafted the manuscript.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{sqBan}
+T. Banica,
+Hopf algebras and subfactors associated to vertex models,
+\href{https://arxiv.org/abs/math/9804016}{arXiv:math/9804016}.
+
+\bibitem{sqBR}
+A. Berele and A. Regev,
+Hook Young diagrams with applications to combinatorics and
+to representations of Lie superalgebras,
+\emph{Adv. Math.} \textbf{64} (1987), 118--175.
+\href{https://doi.org/10.1016/0001-8708(87)90007-7}{doi:10.1016/0001-8708(87)90007-7}.
+
+\bibitem{sqChir}
+A. Chirvasitu,
+Grothendieck rings of universal quantum groups,
+\href{https://arxiv.org/abs/1006.3464}{arXiv:1006.3464}.
+
+\bibitem{sqEto}
+T. Eto,
+The integers we thought we knew: Arithmetic tensor geometry
+through the proofs of Alp\"oge and OpenAI,
+\href{https://hexagonmath.org/pdf/2612.04265v4}{Hexagon 2612.04265v4}, 2026.
+
+\bibitem{sqKleshchev}
+A. Kleshchev,
+Representation theory of symmetric groups and related Hecke algebras,
+\href{https://arxiv.org/abs/0909.4844}{arXiv:0909.4844}.
+
+\bibitem{sqLan}
+Lanqing,
+The binary square test in arithmetic tensor geometry,
+\href{https://github.com/husiling8/binary-square-test/blob/5a7ab0e45599e4274256780de3a04a2cc02615b3/paper/binary-square-test.pdf}{preprint v1},
+24 December 2026,
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Sections~\ref{sq:strip} and~\ref{sq:bidirectional}
+adapt the strip argument to other dimensions and placements.
+
+\bibitem{sqLPW}
+G. Lechner, U. Pennig and S. Wood,
+Yang--Baxter representations of the infinite symmetric group,
+\href{https://arxiv.org/abs/1707.00196}{arXiv:1707.00196}.
+
+\bibitem{sqLi}
+Z. Li,
+The binary square test in arithmetic tensor geometry via
+grid multiplicity,
+\href{https://mathscidoc.bimsa.cn/api/papers/2612.00015/files/pdf}{MathSciDoc 2612.00015},
+26 December 2026.
+
+\bibitem{sqLM}
+K. Lu and E. Mukhin,
+Jacobi--Trudi identity and Drinfeld functor for super Yangian,
+\href{https://arxiv.org/abs/2007.15573}{arXiv:2007.15573}.
+
+\bibitem{sqMolRep}
+A. I. Molev,
+Finite-dimensional irreducible representations of twisted Yangians,
+\href{https://arxiv.org/abs/q-alg/9711022}{arXiv:q-alg/9711022}.
+
+\bibitem{sqMol}
+A. I. Molev,
+Yangians and their applications,
+\href{https://arxiv.org/abs/math/0211288}{arXiv:math/0211288}.
+
+\bibitem{sqNil}
+W. Nilsson, An improved geometric lower bound on every square lift,
+\href{https://github.com/WillyNilsson/AstrasMathematicalUniversality/blob/6098b8eb2aabc5e04f622d4a313a330386637995/research/v88/oblique.md}{public draft},
+together with the
+\href{https://github.com/WillyNilsson/AstrasMathematicalUniversality/blob/6098b8eb2aabc5e04f622d4a313a330386637995/research/v88/tower.md}{adjacent-pair quotients}
+and
+\href{https://github.com/WillyNilsson/AstrasMathematicalUniversality/blob/6098b8eb2aabc5e04f622d4a313a330386637995/research/v88/transverse.md}{vertical block argument},
+accessed 27 December 2026.
+
+\bibitem{sqEUC}
+OpenAI,
+Euclidean geometry in the asymptotic spectrum of tensors,
+\href{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{24 November 2026}.
+
+\bibitem{sqATG}
+OpenAI,
+Arithmetic tensor geometry,
+\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{11 December 2026 edition}.
+
+\bibitem{sqADL}
+OpenAI,
+Adelic comparison for tensors and Hodge filtrations,
+\href{https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{11 December 2026 edition}.
+
+\bibitem{sqSAC}
+OpenAI,
+Simultaneous adelic comparison and arithmetic tensor geometry,
+\href{https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf}{14 December 2026}.
+
+\bibitem{sqRamK}
+A. Ram,
+Calibrated representations of affine Hecke algebras,
+\href{https://arxiv.org/abs/math/0401323}{arXiv:math/0401323}.
+
+\bibitem{sqRamA}
+A. Ram,
+Skew shape representations are irreducible,
+\href{https://arxiv.org/abs/math/0401326}{arXiv:math/0401326}.
+
+\bibitem{sqNotes}
+\emph{Arithmetic tensor geometry}, research notes hosted by
+AlborzAbutalebi, 24 December 2026,
+\href{https://github.com/AlborzAbutalebi/arithmetic-tensor-geometry/tree/6359b255a877a9b60ee3dce65169627e034d6911}{revision 6359b25}.
+See notes 10 and 12 on matrix pencils and flags, 18 and 19 on
+boundary inverses, and 32 on grid deficits.
+\end{thebibliography}
+
+\end{document}

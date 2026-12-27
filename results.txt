@@ -1,0 +1,41 @@
+Python 3.12.14 NumPy 2.3.5
+
+check-source.py SHA256 193cf007594ebb9efbe2b48064eaa0ea669701812f5e56f792574ad06fe17943
+Labels 61 bibliography items 19 hexadecimal rows 6 PASS
+paper.tex a41459e96d15320a840e3b63c1468c80c2074ec5ef94df5289cde837ee0f3737
+paper.pdf 4471e5a10a04f81c7edb661ca77a0c2de130738347881530b0973abb085c4144
+
+check-bidirectional.py SHA256 880f7d3809ba9d6080c43fe063a889e7dbcf15c60cd9e59c30681b514d2e07ee
+PASS, arithmetic over F2, W = W0 and Wi gamma(Wi+1) = I cyclically
+
+check.py SHA256 386826a8e53cb6cf3bb35cda060a1f110557776ebbb601790f5bd0f7ba8f3781
+Rectangular dimension identities: 1782
+Continued arm trace entries: 24108
+Two by three grid boundary input words: 243
+
+check-hecke.py SHA256 c3fea01300c80b697c90b5ef9ed410b8b02dc7fc2ad5a21dae69a94b7cb2a036
+Hecke relation and braid entries 3320
+weighted T identities and commuting matrix entries 20076 20076
+negative arm finite differences beyond degree pq 3600
+PASS
+
+check-rll.py SHA256 65aaef42a25c6e77208edfab65841e0c81db2459acd618b640ba48c3428ec716
+Additive RLL entries 48399 PASS
+Multiplicative RLL entries 47176 PASS
+Alphabet 2, coefficients 3.23606798 and 4.00000000
+Alphabet 3, coefficients 2.90912466 and 3.45701708
+Alphabet 4, coefficients 2.86930836 and 3.27391111
+Alphabet 8, coefficients 2.83781754 and 3.07985912
+Alphabet 16, coefficients 2.83072981 and 3.00235741
+Alphabet 64, coefficients 2.82857020 and 2.93689636
+
+check-dual.py SHA256 aca0b840d50aabeb7ee0d0cead6946aa70ad2135362b125cf862ead43f7b3c25
+Dual identities 24 minor ratios 408 PASS
+Exterior columns 1788 PASS
+Component degrees 409074 PASS
+Transposition orbit subsets 4092 PASS
+
+check-delay.py SHA256 62bb1e706e4f720e2005df7f92dfa33335f93a411936c6d8ee538df76d38563a
+Separating flattenings 21 matrix entries 12287472 PASS
+
+All finite checks passed. The general arguments are in the paper.
