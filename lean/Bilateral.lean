@@ -49,7 +49,7 @@ theorem chain (P : ℤ → X → Prop) (R : X → X → Prop)
     cases n with
     | ofNat n => exact hru n
     | negSucc n =>
-      rw [Int.negSucc_eq, ← Int.ofNat_succ, show -((n+1 : ℕ) : ℤ) + 1 = -(n : ℤ) by omega,
+      rw [show Int.negSucc n = -((n+1 : ℕ) : ℤ) by omega, show -((n+1 : ℕ) : ℤ) + 1 = -(n : ℤ) by omega,
         hn, hn]
       exact hrv n
 

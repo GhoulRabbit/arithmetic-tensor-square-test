@@ -1,8 +1,6 @@
 # Lean verification for the square test, version 1.2
 
-The proofs use Lean 4.19.0 and mathlib v4.19.0. They cover two results
-from Section 3 of the paper. All mathematical arguments in the source
-files are checked by the Lean kernel.
+The Lean development covers two results from Section 3 of the paper.
 
 ## Exact scope
 
@@ -49,22 +47,20 @@ single denominator is derived from these individual witnesses.
 `Bilateral.lean` constructs both rays and joins them at the original
 rational matrix. Negative steps transpose before inversion.
 
-## Reproduction
+## Lean 4.37.1
 
-Use Python 3.10 or later and a built mathlib checkout at tag v4.19.0.
-With the matching Lean executable on PATH, run from that checkout
+7 source files compiled with 0 warnings. The [record](verification-4.37.1.json) gives the source hashes, build order, warning counts and dependency revisions. The [toolchain](lean-toolchain) and [Lake configuration](lakefile.toml) fix Lean and [mathlib](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf).
+
+All 11 axiom sets agree with the Lean 4.19.0 record.
+
+The direct build used the default warning policy. The logs were checked separately for warnings. The earlier scripts and verification records refer to Lean 4.19.0. The current run used direct compilation and separate axiom checks.
+
+From this directory, with Elan, Git and Python 3.11 or later installed, run
 
 ```sh
-lake env python /path/to/lean/verify.py
+lake update
+lake exe cache get
+python verify-4.37.1.py
 ```
 
-Alternatively, set `LEAN157_LEAN` to the absolute path of the Lean
-4.19.0 executable and `LEAN157_MATHLIB` to the built mathlib checkout,
-then run `python verify.py` from this directory. The verifier needs
-no network access. It compiles the modules in order in a fresh temporary
-directory with one worker and warnings treated as errors. Every displayed
-dependency check must use only `propext`, `Classical.choice` and
-`Quot.sound`. The recorded run is in `verification.txt`.
-`SHA256SUMS` covers the exact source files, this guide, the verifier and
-that record. Use `sha256sum -c SHA256SUMS` to check the files.
-
+The [rebuild script](verify-4.37.1.py) checks the pinned revisions and source hashes, compiles the files in a fresh directory and compares the axiom reports by name. Use `python verify-4.37.1.py --inputs-only` for a source and configuration check without compilation. For the original commands and evidence, check out the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/arithmetic-tensor-square-test/tree/08dc66aadec5d273dcab9a9cf437753081952ed2).

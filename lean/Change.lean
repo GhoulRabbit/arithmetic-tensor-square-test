@@ -26,7 +26,8 @@ theorem common_denominator [Fintype I] [DecidableEq I] (A : QM I) (a : FM I)
   · simp [D, Int.cast_prod, hd]
   · apply Matrix.ext
     intro i j
-    simp [red, hb, hm]
+    change ((B i j * m (i,j) : ℤ) : F) = a i j
+    simp [hb, hm]
   · apply Matrix.ext
     intro i j
     change (D : ℚ) * A i j = ((B i j * m (i,j) : ℤ) : ℚ)

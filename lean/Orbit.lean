@@ -44,7 +44,7 @@ theorem woven_one [Fintype I] [DecidableEq I] [DecidableEq J] (P Q : Wire I) :
   rintro ⟨⟨b,u⟩,t,η⟩ ⟨⟨a,z⟩,s,ξ⟩
   by_cases h : η = ξ
   · simp [woven, contract, amplify, Matrix.one_apply, h, ite_mul, mul_ite, mul_comm]
-  · simp [woven, contract, amplify, Matrix.one_apply, h]
+  · simp [woven, amplify, h]
 
 def intWire (M : Wire I) : Small I ℤ :=
   fun x y => (M x y).val
@@ -62,7 +62,7 @@ theorem cast_wire (M : Wire I) :
     (intWire M).map ((↑) : ℤ → F) = M := by
   apply Matrix.ext
   intro i j
-  simp [intWire, ZMod.natCast_zmod_val]
+  simp [intWire]
 
 theorem woven_reduction [Fintype I] [DecidableEq I] [DecidableEq J]
     (P Q : Wire I) (C : ArraySq (I × J) ℤ) (hC : C.map ((↑) : ℤ → F) = 1) :

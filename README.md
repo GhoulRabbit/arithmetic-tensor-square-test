@@ -6,6 +6,8 @@ Zirun Nie · Version 1.2 · 27 December 2026
 
 The reference problem is [Tokuhiro Eto, Problem 7.13, pp. 45–46](https://hexagonmath.org/pdf/2612.04265v4#page=45). Does every integral four-leg tensor whose reduction modulo two consists of two opposite identity wires have value $4\log q$ at the square for every flat? The results here apply to all translation-invariant rational preflats. The unrestricted question remains open for alphabets of size at least three.
 
+**Lean 4.37.1.** [`lean-v4.37.1`](https://github.com/GhoulRabbit/arithmetic-tensor-square-test/tree/lean-v4.37.1) fixes the proof files and toolchain for this check. See [build instructions](lean/README.md) and the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/arithmetic-tensor-square-test/tree/08dc66aadec5d273dcab9a9cf437753081952ed2). The manuscript remains at version 1.2. Its statements and the scope of the formalization are unchanged. Historical checksums and version-specific scripts apply to the original snapshot.
+
 ## Results
 
 - Theorems 1.1 and 3.1 give a uniform geometric bound for every alphabet and an estimate for arbitrary displacements. For three symbols the coefficient of $\log 3$ increases from 2.90912466 in [Nilsson’s oblique bound](https://github.com/WillyNilsson/AstrasMathematicalUniversality/blob/6098b8eb2aabc5e04f622d4a313a330386637995/research/v88/oblique.md) to 3.45701708.
@@ -20,7 +22,7 @@ Version 1.1 revised the introduction, references and acknowledgment.
 
 Lean verifies the two-sided rational register orbit for every alphabet of size q ≥ 2, every finite remote register and every rational crossing with odd denominators reducing to the identity modulo two. It also verifies that the two explicit bounds differ by more than (2 − √2) log 2 for every q ≥ 2. The geometric derivation of the bounds, the fusion results and the certificate theorems are proved in the paper.
 
-[Lean sources and build instructions](lean/README.md) · [Verification record](lean/verification.txt) · [Source checksums](lean/checked-sources.sha256)
+[Lean sources and build instructions](lean/README.md) · [Verification record](lean/verification-4.37.1.json) · [Lean 4.19.0 Source checksums](https://github.com/GhoulRabbit/arithmetic-tensor-square-test/blob/08dc66aadec5d273dcab9a9cf437753081952ed2/lean/checked-sources.sha256)
 
 ## Reproduction
 
@@ -49,7 +51,7 @@ The displayed six-cycle calculation is a complete finite step in the proof. The 
 
 ## Problem and version links
 
-[Tokuhiro Eto, Problem 7.13, pp. 45–46](https://hexagonmath.org/pdf/2612.04265v4#page=45) · [Paper page](https://ghoulrabbit.github.io/arithmetic-tensor-square-test/) · [Version 1.2](https://github.com/GhoulRabbit/arithmetic-tensor-square-test/tree/v1.2) · [Version 1.0](https://github.com/GhoulRabbit/arithmetic-tensor-square-test/tree/v1.0) · [Version 1.1](https://github.com/GhoulRabbit/arithmetic-tensor-square-test/tree/v1.1) · [Citation](CITATION.cff) · [Checksums](SHA256SUMS)
+[Tokuhiro Eto, Problem 7.13, pp. 45–46](https://hexagonmath.org/pdf/2612.04265v4#page=45) · [Paper page](https://ghoulrabbit.github.io/arithmetic-tensor-square-test/) · [Version 1.2](https://github.com/GhoulRabbit/arithmetic-tensor-square-test/tree/v1.2) · [Version 1.0](https://github.com/GhoulRabbit/arithmetic-tensor-square-test/tree/v1.0) · [Version 1.1](https://github.com/GhoulRabbit/arithmetic-tensor-square-test/tree/v1.1) · [Citation](CITATION.cff) · [Original checksums](https://github.com/GhoulRabbit/arithmetic-tensor-square-test/blob/08dc66aadec5d273dcab9a9cf437753081952ed2/SHA256SUMS)
 
 Must every lift of the two opposite identity wires modulo two attain the full square value for every flat? Theorems 1.1 and 3.1 strengthen the lower bound for every alphabet. The paper proves equality for the specified involutive and Hecke braid lifts, including spectral grids, and for horizontal flags with successive quotients of dimension at most two. It also gives sharp spectral thresholds for a family of finite certificates. The unrestricted ternary case remains open.
 
