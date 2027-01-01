@@ -1,10 +1,51 @@
 {
   "auditImports": [
     "Improvement.lean",
-    "Change.lean"
+    "Change.lean",
+    "ChordLoss.lean"
   ],
   "axiomChanges": {},
   "axioms": {
+    "Square157.ChordLoss.determinant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Square157.ChordLoss.diagonal_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Square157.ChordLoss.integrate_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Square157.ChordLoss.moments": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Square157.ChordLoss.one_eighth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Square157.ChordLoss.positive_pair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Square157.ChordLoss.trace_loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Square157.ChordLoss.weighted_trace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Square157.all_alphabets": [
       "Classical.choice",
       "Quot.sound",
@@ -65,11 +106,11 @@
     "-j",
     "1"
   ],
-  "formalizationTag": "lean-v4.37.1",
+  "formalizationTag": "v2.0",
   "format": 1,
   "lean": "6be762c4573d467cf3159beda61a8e74cc269a36",
   "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-  "method": "Direct compilation and named axiom queries. The original version-specific wrapper was not run.",
+  "method": "Fresh compilation with Lean 4.37.1 and a separate audit of the named declarations.",
   "modules": [
     {
       "exit": 0,
@@ -129,6 +170,13 @@
       "path": "Change.lean",
       "sha256": "a133229ff65ce91769e0e009bcaaf9516ba2d7e2342e9bef2d7023864fe4dd1e",
       "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "ChordLoss.lean",
+      "sha256": "17073bb8cf30255bc1ff4016ef6b63e3502b891844e1d0308437369605154fa2",
+      "warnings": 0
     }
   ],
   "packages": {
@@ -142,10 +190,10 @@
     "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
     "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470"
   },
-  "paperVersion": "1.2",
-  "previousCommit": "08dc66aadec5d273dcab9a9cf437753081952ed2",
+  "paperVersion": "2.0",
+  "previousCommit": "96d48ed3f9c6062653687dc22b1a2151a468df2b",
   "priorAxiomCount": 11,
   "scope": "Compilation of the listed Lean sources. See README.md for the scope of the proofs.",
-  "sourceFiles": 7,
+  "sourceFiles": 8,
   "warningCount": 0
 }

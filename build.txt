@@ -1,16 +1,17 @@
-XeLaTeX, three passes with shell escape disabled.
-Source SHA-256 3435169e81acf539809979dcacf7f023fd06dea223c77355ee3401a8d495b81d
-PDF SHA-256 4cadf2f9e70e1e01eb201ffd54b2857cc2cfb5d9d3edaace1a5ef699eeeaa1cc
-A4, 47 pages. Pages numbered consecutively.
-Most frequent fonts and sizes [(('TimesNewRomanPSMT', 12.0), 72715), (('TeXGyreTermesMath-Regular', 12.0), 7343), (('TimesNewRomanPS-ItalicMT', 12.0), 5782), (('TeXGyreTermesMath-Regular', 8.4), 2237), (('TimesNewRomanPS-BoldMT', 14.3), 804)]
-Last-pass TeX diagnostics 0
+XeLaTeX, three passes, shell escape disabled.
+Source SHA-256 9f8f59cf8e35c78862a1ce5e506ed8e33158574f2e3bdf76ab7772d887e78807
+PDF SHA-256 2436dfc984013f447205855ee73f93506e57e4da92115a791b764eabdb8f031d
+A4, 55 pages numbered consecutively.
+No missing characters, overfull boxes, undefined references or citation warnings.
+Font listing from pdffonts
 
-name                                 type              encoding         emb sub uni object ID
------------------------------------- ----------------- ---------------- --- --- --- ---------
-RZDLGI+TimesNewRomanPS-BoldMT        CID TrueType      Identity-H       yes yes yes      4  0
-BEQMVV+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes      6  0
-DGTLLC+TeXGyreTermesMath-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes      8  0
-LCFTWQ+MSAM10                        Type 1C           Builtin          yes yes yes     10  0
-UGRNSW+TimesNewRomanPS-ItalicMT      CID TrueType      Identity-H       yes yes yes     13  0
-SWUCOC+LMMono10-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     72  0
-ULAMSP+LMMono12-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     74  0
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+JTSPPF+TimesNewRomanPS-BoldMT        CID TrueType      Identity-H       yes yes yes      4  0
+JIYQUF+TimesNewRomanPSMT             CID TrueType      Identity-H       yes yes yes      6  0
+QPXEQI+TeXGyreTermesMath-Regular-Identity-H CID Type 0C       Identity-H       yes yes yes      8  0
+GUKMQJ+MSAM10                        Type 1C           Builtin          yes yes yes     10  0
+QERHNA+TimesNewRomanPS-ItalicMT      CID TrueType      Identity-H       yes yes yes     13  0
+TYAXEF+LMMono10-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     79  0
+IWSJLV+LMMono12-Regular-Identity-H   CID Type 0C       Identity-H       yes yes yes     81  0
+KPKEJP+LMSans8-Regular-Identity-H    CID Type 0C       Identity-H       yes yes yes    353  0

@@ -21,7 +21,7 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries Geometric bounds and fusion for the square test\\ in arithmetic tensor geometry\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.2, 27 December 2026
+\vspace{3pt}Version 2.0, 2 January 2027
 \end{center}
 
 \noindent\textbf{Abstract.}
@@ -30,7 +30,12 @@ lower bound for every alphabet size and prove the full value for
 lifts arising from involutive and Hecke braid operators in every
 dimension. For three symbols the universal lower bound rises from
 $2.90912\ldots\log 3$ to $3.45701\ldots\log 3$, with conjectured
-value $4\log 3$. Four auxiliary wires reduce one register to a bit
+value $4\log 3$. For plane prices over a number field we
+prove that any deficit $\delta$ modulo a prime ideal would
+persist with loss at least $\delta/8$ in the supremum at
+quadratic precision and quadratic log height. The earlier
+lower bound was of order $\delta^2$ near zero.
+Four auxiliary wires reduce one register to a bit
 while retaining its projected displacement. To prove equality,
 we convert strip estimates into a multiplicative functional on
 commuting classes and prove rigidity for a rectangular $T$-system
@@ -76,7 +81,9 @@ refers to moving all sites by the same vector.
 Every functional in the four classes of the question has these
 properties on nonzero rational tensors by
 \cite[Proposition~3.10, Theorem~A.11(c) and Remark~A.15]{sqEto}.
-We use neither a sum inequality nor a modularity assumption.
+The arguments for preflats use neither a sum inequality nor
+a modularity assumption. Section~\ref{sq:amplification} treats
+a quantitative arithmetic question under the sum law.
 
 \subsection{A bound for every lift}
 \label{sq:geometric-summary}
@@ -269,6 +276,21 @@ lifts. A second prime forces horizontal dimensions of
 composition factors to grow exponentially whenever all
 auxiliary crossings have invertible reduction there.
 Neither obstruction supplies a preflat with a deficit.
+
+\subsection{Precision at a finite place}
+
+Suppose a crossing congruent to the identity modulo a prime
+ideal has price $(4-\delta)\log q$ with $\delta>0$. How much
+of this deficit persists for crossings on $2^n$ letters when
+we require agreement with the identity to order proportional
+to $n^2$ and bound the log height by $O(n^2)$? For ordinary
+plane prices, Theorem~\ref{sq:retention} retains any fraction
+strictly below $1/8$ for every sufficiently large $n$.
+Nilsson's construction \cite{sqDeep} retained a fraction that
+tends to zero with $\delta$. We keep the endpoints of many
+parallel wires separate and use the curvature theorem of
+\cite{sqEUC} to compare their total cost with that of a
+single crossing.
 
 \section{Strip comparisons and a multiplicative functional}
 \label{sq:strip}
@@ -2897,15 +2919,479 @@ has delay at most its $\lambda_i$, and the determinant of the
 other member is divisible by that prime. Sum the bounds with
 weights $\log\ell$ over all primes $\ell\mid N$.
 
+\section{Linear retention of a deficit at quadratic precision}
+\label{sq:amplification}
+
+This section uses the sum law. Let $K$ be a number field, let
+$\mathcal O$ be its ring of integers, and fix a nonzero prime
+ideal $\mathfrak p$. Write $v$ for the discrete valuation with
+$v(\mathfrak p)=1$, applied to arrays by taking the minimum
+over entries. Write $M$ for the largest absolute value of an
+entry over all complex embeddings.
+Let $H$ be a geometric price on the plane over $K$, in natural
+logarithms. In addition to the preflat laws in Section~1 we use
+translation invariance, the bound
+\[
+ H(T;rx)\le r H(T;x)\quad (0<r\le1)
+\]
+and the ordinary sum bound on each finite set of sites $S$,
+\begin{equation}\label{sq:soft}
+ H\Big(\sum_i T_i\Big)\le w(S)\log\sum_i\exp(H(T_i)/w(S)).
+\end{equation}
+Here $w(S)$ is half the perimeter of the convex hull, with
+a segment counted twice. Zero terms are omitted, a zero sum
+needs no estimate and at zero width the right side denotes
+the maximum. These hypotheses hold for ordinary homogeneous
+plane prices. They also hold for all rational flats in Eto's
+sense by \cite[Theorems~3.4, 3.5 and A.11]{sqEto}.
+The results of Sections~2--11 retain their original hypotheses.
+
+Write $D(q)$ for the identity crossing on $q$ letters at
+$\pm e_1,\pm e_2$. We use the two deficits in Nilsson's notes
+\cite{sqDeep}. The first is
+\[
+ \Delta=\sup_{q\ge2}\sup_{U}
+ \left(4-\frac{H(U)}{\log q}\right),
+ \qquad U\in\mathcal O^{q^4},\quad U\equiv D(q)\pmod{\mathfrak p}.
+\]
+For the second, let $d_{\rm quad}$ be the supremum of $c$
+for which some $\kappa,C>0$ allow, for every sufficiently large
+integer $n$, an array $Z_n\in\mathcal O^{2^{4n}}$ with
+\begin{equation}\label{sq:quadratic-spec}
+ \begin{aligned}
+ v(Z_n-D(2^n))&\ge\kappa n^2, &
+ \log(1+M(Z_n))&\le Cn^2,\\
+ H(Z_n)&\le (4-c)n\log2 .
+ \end{aligned}
+\end{equation}
+Thus $0\le d_{\rm quad}\le\Delta\le4$.
+Nilsson obtains the lower bound
+$G(\Delta)=\frac23(\sqrt{1+3\Delta/2}-1)^2$ by a grid of
+small crossings. Its leading term at zero is $3\Delta^2/8$.
+
+\begin{theorem}\label{sq:retention}
+For every such price and prime ideal,
+\[
+ d_{\rm quad}\ \ge\
+ \max\left\{G(\Delta),\ \frac{14}{89}\left(\Delta-\frac{\Delta^2}{4}\right)\right\}
+ \ \ge\ \frac{\Delta}{8}.
+\]
+\end{theorem}
+
+For example, any deficit $\delta>0$ on one alphabet gives
+\eqref{sq:quadratic-spec} for every $c<\delta/8$.
+The constants in the precision and size bounds may depend on $c$
+and the original lift. The theorem leaves open whether
+$\Delta>0$ occurs.
+
+In a direct grid construction the rows must reach two common
+terminals, and the columns must do the same. If the grid
+occupies a fraction $g$ of the diameter, the gain is of order
+$g\delta$ and the extra length is of order $g^2$. We will
+keep the ends of the rows and columns separate. We first find
+one metric that prices all of these wires and attains the
+optimum for the original two wires. The four-point inequality
+of \cite[Theorem~4.3 and (4.5)]{sqEUC} then controls the
+loss on an entire family of chords from the loss on the axes.
+
+\subsection{An ordinary price for sequences of lifts}
+
+Fix a nonzero placed $K$-tensor $T$. Call a sequence $A_n$ of
+its power formats admissible here if, for fixed
+$b\in\mathbb Z_{>0}$ and $\eta,C>0$, eventually
+\[
+ b^n A_n\ \text{is integral},\qquad
+ v(A_n-T^{\otimes n})\ge\eta n^2,\qquad
+ \log(1+M(A_n))\le Cn^2 .
+\]
+The first condition allows a common denominator for sums of
+many different words. All these arrays are eventually nonzero
+by looking at a power of one nonzero entry. Put
+\[
+ f(T)=\inf_{(A_n)}\limsup_{n\to\infty} H(A_n)/n .
+\]
+Exact powers show $0\le f\le H$. This is a cost on placed tensors with no valuation correction on scalars.
+The use of a fixed positive quadratic rate is important
+when we pass to a whole family of tests.
+
+\begin{lemma}\label{sq:envelope}
+We have $f(D(2))=(4-d_{\rm quad})\log2$.
+For any nonzero placed tensor $W$ there is a function $0\le P\le f$
+on all nonzero placed tensors that attains $f(W)$ at $W$,
+is additive on products, respects grouping and insertion of
+unit legs, is monotone under local $K$-linear maps and satisfies
+\eqref{sq:soft}. Its binary wire distances
+\[
+ d(x,y)=P(\operatorname{EPR}_2(x,y))/\log2
+\]
+give a pseudometric bounded by Euclidean distance, with
+\begin{equation}\label{sq:quad}
+ d(A,C)^2+d(B,D)^2\le
+ d(A,B)^2+d(B,C)^2+d(C,D)^2+d(D,A)^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the first assertion, a sequence for $D(2)$ is integral
+at $\mathfrak p$. Let $\mathfrak b_n$ be the part of $(b^n)$
+prime to $\mathfrak p$. Choose $u_n\in\mathfrak b_n$ equal to
+one modulo $\mathfrak p^{\lceil\eta n^2\rceil}$.
+It may be taken of log house $O(n^2)$. Indeed a coset modulo
+the product ideal has a representative with coordinates,
+in a fixed integral basis, bounded by its index, since the
+index times $\mathcal O$ lies in that ideal. Multiplication by
+$u_n$ makes the array integral, keeps the congruence, and
+does not change $H$. The converse uses $b=1$, giving the
+asserted identity by the two extremal definitions.
+
+A fixed local map on $T$ applied in all $n$ copies costs only
+$O(n)$ in valuation and log size and replaces $b$ by a fixed
+multiple. This proves monotonicity. Grouping and inserting
+unit legs preserve $f$ by identification of arrays.
+Taking products of approximants gives subadditivity on products.
+In fact one can write the error as a sum of two terms, each
+with one error factor and another factor of valuation at
+least $-O(n)$. Also $f(T^{\otimes k})=kf(T)$.
+Taking the subsequence of multiples of $k$ proves one
+inequality. For the other, to approximate $T^{\otimes n}$
+write $n=km+j$ with $0\le j<k$ and append $j$ exact factors
+to the $m$th approximant for $T^{\otimes k}$. The quadratic
+rate can decrease by a fixed factor. A common multiple of
+the original denominator bases suffices.
+
+For the sum law consider $T+U\ne0$ and choose approximants
+for $T,U$ within $\varepsilon$ of their infima in limiting
+upper cost. In each word with $i$ copies of $T$, replace the
+$T$-block by its $i$th approximant if $i\ge\rho n$, using
+exact powers otherwise. Treat the $U$-block in the same way.
+Here $0<\rho<1/2$ is fixed. Permute the factors back and sum.
+Each error has valuation at least
+$\min(\eta_T,\eta_U)\rho^2 n^2-O(n)$, hence so does the sum.
+The denominators divide a fixed integer to the power $n$,
+and $2^n$ summands preserve the quadratic bound on log size.
+The cost of each nonzero word is at most
+\[
+ i f(T)+(n-i) f(U)+2\varepsilon n+\rho n(H(T)+H(U))
+\]
+for large $n$. Apply \eqref{sq:soft} and the binomial theorem,
+then send $\varepsilon,\rho$ to zero. This proves the same
+sum law for $f$.
+
+We give the additive selection argument, following the
+successive minimization in \cite[\S3]{sqMin}. First restrict to a
+finite set $S$ containing the sites of $W$ and use the
+single sum constant $w(S)$ throughout. Starting from $f$,
+replace the current function $h$ at a chosen nonzero $V$ by
+\[
+ h_V(X)=\lim_{m\to\infty}
+       \big(h(V^{\otimes m}\otimes X)-m h(V)\big).
+\]
+The sequence decreases by product subadditivity and is
+nonnegative by contracting $X$ to one. This operation
+preserves all the preceding laws. For subadditivity split
+$2m$ copies of $V$ into equal parts. For exact powers of $X$
+use multiples of the power index. For the sum law multiply
+each summand by the same $V^{\otimes m}$ and use the sum
+bound on $S$. Shifting $m$ by one gives additivity against $V$,
+and additivity against earlier choices persists.
+Take $W$ first, then well-order the remaining placed tensors,
+taking decreasing pointwise limits at limit stages.
+The first step preserves $f(W)$ and all subsequent steps
+preserve it by additivity against $W$ and the fact that
+the unit has value zero.
+
+We recover the correct sum constant on every subset.
+The resulting additive function gives a
+shared label on $A\subseteq S$ of size $m$ the value
+$b_A\log m$ by bracketing powers with powers of two.
+Here $0\le b_A\le w(A)$ by comparison with $H$.
+For a direct sum on $A$, group its $n$th power by counts
+of the two summands. The block for count $i$ is the product
+of the two powers with an independent shared label of
+size $\binom ni$ on $A$. Each block is a restriction,
+and the whole power is a sum of $n+1$ blocks up to local
+inclusions. Thus the difference from the maximum block price
+is at most $w(S)\log(n+1)$. Divide by $n$ and use the binomial
+theorem. The direct sum has exactly the soft sum price at
+$b_A$, interpreted as a maximum for $b_A=0$. Folding the
+labels gives \eqref{sq:soft} on $A$.
+Compactness of the product of the intervals $[0,f(X)]$
+now gives a simultaneous choice on the plane. Every finite
+collection of the closed conditions involves only a finite
+set of sites to which the preceding construction applies,
+including the sites of $W$.
+
+Wire composition gives the triangle inequality. Indices
+move at a cost of at most their log dimension times $d$,
+so we can identify sites at distance zero without changing
+any prices. If coincident indices are grouped, any unused
+mixed blocks in a direct sum can be removed by local
+projections and restored by inclusions. On a finite set
+$A$ of positive diameter, $b_A>0$ by restriction to a wire,
+and $\exp(P/b_A)$ is a spectral point by the direct sum
+calculation. The quotient is therefore a spectral space
+over $K$. Its isometric embedding in a complete geodesic
+spectral space gives \eqref{sq:quad} by
+\cite[Corollary~3.4 and Theorem~4.3]{sqEUC}.
+\end{proof}
+
+\subsection{A grid with separate boundary points}
+
+Take $W=D(2)$ in Lemma~\ref{sq:envelope}. Write
+$E=4-d(-e_1,e_1)-d(-e_2,e_2)=d_{\rm quad}$.
+Fix a lift $U$ of $D(q)$ with
+$\delta=4-H(U)/\log q>0$.
+For a square $B=z+[-g,g]^2$, let $l_1(y)$ be the distance
+in $d$ between $z+(-g,y)$ and $z+(g,y)$, and let $l_2(x)$
+denote the corresponding vertical distance at offset $x$.
+
+\begin{lemma}\label{sq:patch}
+For all $z$ and $0<g\le1$,
+\[
+ \frac{1}{2g}\int_{-g}^g (l_1(t)+l_2(t))\,dt
+ \le (4-\delta)g .
+\]
+\end{lemma}
+
+\begin{proof}
+For $m=2^j$ put one horizontal and one vertical wire of
+alphabet $q$ across $B$ at each of the offsets
+$t_i=(2i+1-m)g/m$, $0\le i<m$. Let $W_m$ be their product.
+The wire formula gives
+\[
+ P(W_m)=(\log q)\sum_i (l_1(t_i)+l_2(t_i)).
+\]
+To bound $f(W_m)$ we use Nilsson's local summation tree
+\cite{sqDeep}. The important change is the tensor at its boundary.
+We first fix $m$, then take arbitrarily many copies of $W_m$.
+
+Choose an integer $L\ge1$ and $0<\theta<1$.
+First take $n=Lh$ with $h$ a power of two.
+Use an $M_0$ by $M_0$ grid in $B$, where $M_0=mh$ and
+each cell has half-side $r=g/M_0$. Its four sites are its
+side midpoints. At each cell put the polynomial tensor
+\[
+ A+sJ,\qquad A=U^{\otimes L},\quad J=D(q^L)-A.
+\]
+Take the product on all the ports. Retain degrees at most
+$\lfloor\theta M_0^2\rfloor$ and evaluate at $s=1$.
+Then contract adjacent ports by equality. Each group of $h$
+consecutive exterior ports on a side is moved to the middle
+of its interval, where the $hL$ letters form the required
+block. Without truncation the result is $W_m^{\otimes n}$.
+Every dropped term contains more than $\theta M_0^2$ factors
+with entries in $\mathfrak p$. All maps are integral, so the
+error has valuation at least $\theta M_0^2$.
+For fixed $m,L$ the log house is $O(M_0^2)$ by expanding over
+subsets of cells and labels on interior edges.
+
+Here is the cost calculation. A nonzero degree-$a$ coefficient
+on a rectangle of $k$ cells has the upper bound
+\begin{equation}\label{sq:tree-affine}
+ rL(\log q)((4-\delta)k+\delta a)
+\end{equation}
+plus the charges for additions inside that rectangle.
+This holds at a leaf by scaling and the four-wire estimate.
+It propagates under products because the cell and degree
+counts add. Join neighboring rectangles by alternating
+horizontal and vertical merges. At height $s$ above the leaves
+a coefficient is the sum of at most $2^s+1$ products,
+on a set of width at most $4r\,2^{\lceil s/2\rceil}$.
+There are $M_0^2/2^s$ such nodes. The charges in
+\eqref{sq:soft}, including a last sum at the root, total
+at most $C_0 rM_0^2$ with $C_0$ absolute, since
+$\sum_{s\ge0}(s+1)2^{\lceil s/2\rceil-s}$ converges.
+Zero blocks can be omitted throughout. Each exterior port
+moves by at most $g/m$, for total cost at most $4gn\log q$.
+The resulting upper bound on $H$ divided by $n$ is
+\begin{equation}\label{sq:grid-cost}
+ gm\left((4-\delta+\theta\delta)\log q+C_0/L\right)+4g\log q .
+\end{equation}
+
+For an arbitrary large power index $N$ fix $L_0\ge1$ and take
+the largest power of two $h\le N/L_0$. Put $L=\lfloor N/h\rfloor$,
+so $L_0\le L<2L_0$. Use the grid for $n=Lh$ copies and
+append the remaining $N-n<h\le N/L_0$ copies exactly.
+For fixed $L_0,m,\theta$ this gives one admissible sequence.
+Indeed $h>N/(2L_0)$, so the valuation bound is quadratic
+in $N$, and $L$ takes only finitely many values. Exact copies
+cost at most $4gm\log q$ each. Thus \eqref{sq:grid-cost}
+with $L=L_0$, plus $4gm(\log q)/L_0$, bounds $f(W_m)$.
+Now let $L_0$ tend to infinity and $\theta$
+to zero. From $P\le f$ we get
+\[
+ \frac1m\sum_i(l_1(t_i)+l_2(t_i))
+             \le g(4-\delta)+4g/m .
+\]
+The functions are continuous. Let $m$ increase through powers
+of two.
+\end{proof}
+
+Joining the ends of these chords directly to $\pm e_1,\pm e_2$
+in the square centered at zero, for $0<g<1$, gives
+\[
+ 4-E\le (4-\delta)g+
+ \frac4{2g}\int_{-g}^g\sqrt{(1-g)^2+t^2}\,dt
+ \le 4-g\delta+\frac{2g^2}{3(1-g)} .
+\]
+The choice $g=1-1/\sqrt{1+3\delta/2}$ gives $E\ge G(\delta)$.
+We next use the chord estimate at all centers.
+
+\subsection{Loss of squared length on chords}
+
+In this subsection $v$ denotes a vector in the plane. Write
+\[
+ s_v(x)=\lim_{h\to0}\frac{d(x,x+hv)}{|h|}.
+\]
+This exists almost everywhere for each fixed $v$. Indeed,
+on a line take the distance functions to a countable dense
+set in the image of that line. They are Lipschitz. The
+supremum of the absolute derivatives, defined almost
+everywhere, bounds distances on each interval after integration,
+by the fundamental theorem of calculus and density.
+At its Lebesgue points it bounds the upper speed, and
+differentiation of each distance function bounds the lower
+speed in the other direction. Fubini's theorem gives the
+planar assertion.
+
+Almost everywhere there is a symmetric matrix $0\le Q(x)\le I$
+such that
+\begin{equation}\label{sq:speed}
+ |v|^2-s_v(x)^2=v^{\mathsf T}Q(x)v
+\end{equation}
+simultaneously for all $v$. To see this, first take rational
+vectors $v,w$ and apply \eqref{sq:quad} to the parallelogram
+with sides $hv,hw$. Divide by $h^2$, integrate against a
+nonnegative continuous compactly supported function and
+pass to the limit. Translate the test function for each
+term whose base point has moved. Dominated convergence gives
+\[
+ s_{v+w}^2+s_{v-w}^2\le 2s_v^2+2s_w^2
+\]
+almost everywhere. The substitution $(v+w,v-w)$ gives
+the reverse. The quotients defining the speeds are
+$1$-Lipschitz in the direction, so a common full-measure
+set works for all real directions by density. The
+parallelogram identity and $0\le s_v\le |v|$ give
+\eqref{sq:speed} by polarization.
+
+Apply Lemma~\ref{sq:patch} at every center with the same $g$.
+Divide by $2g$, integrate against a nonnegative continuous
+test function of compact support, and shift its argument
+by the starting point offset of each chord, of norm at most
+$\sqrt2g$. The error tends to zero by uniform continuity
+and the bound on the speeds. Let $g\downarrow0$. This gives
+\[
+ s_{e_1}+s_{e_2}\le2-\delta/2\quad\text{almost everywhere}.
+\]
+Consequently, writing $D_*=\delta-\delta^2/4$,
+\begin{equation}\label{sq:trace}
+ \operatorname{tr} Q\ge D_* .
+\end{equation}
+Indeed the two nonnegative numbers $1-s_{e_i}$ have sum
+$t\in[\delta/2,2]$, so the trace is at least $2t-t^2$.
+For $t\le1$ this yields the claim, and for $t\ge1$ use
+$\operatorname{tr}Q\ge t\ge1\ge D_*$.
+
+For points $A,B$ put $R(A,B)=|A-B|^2-d(A,B)^2$.
+For any parametrized chord $A+t v$, $0\le t\le1$, along
+which \eqref{sq:speed} holds almost everywhere, we have
+\begin{equation}\label{sq:ray}
+ R(A,A+v)\ \ge\
+ \int_0^1 v^{\mathsf T}Q(A+tv)v\,dt .
+\end{equation}
+This follows from the bound on distance by integrated speed
+and Cauchy--Schwarz. Define
+$E_i=2-d(-e_i,e_i)$, so $E_1+E_2=E$. For $0<a,b\le1$,
+\eqref{sq:quad} applied to the four axis points gives
+\begin{equation}\label{sq:axis}
+ \sum_{\sigma,\tau=\pm1}R(\sigma a e_1,\tau b e_2)
+ \le R(-ae_1,ae_1)+R(-be_2,be_2)
+ \le 4aE_1+4bE_2 .
+\end{equation}
+For the first inequality the Euclidean squares cancel.
+For the second the unsquared loss on a subsegment cannot
+exceed that on the full segment, by the triangle inequality.
+
+Use the two families $(a,b)=(a,1),(1,a)$ in
+\eqref{sq:axis}, each with weight $(1+a)^{-3}\,da$ on
+$[0,1]$. The sum of the integrated upper bounds is
+$4E\int_0^1(1+a)^{-2}\,da=2E$. In the first quadrant
+the two families sweep the triangle
+$\mathcal T=\{(x,y):x,y>0,\ x+y<1\}$. Their parametrizations
+are $(a(1-t),t)$ and $(t,a(1-t))$, with absolute Jacobian
+$1-t$. Hence \eqref{sq:ray} applies for almost every chord.
+With
+\[
+ w=1-x-y,\qquad z=x-y,\qquad
+ u=(x,y-1)^{\mathsf T},\qquad v=(1-x,-y)^{\mathsf T},
+\]
+the resulting lower bound in this quadrant is
+\[
+ \int_{\mathcal T}\operatorname{tr}(QM)\,dx\,dy,\qquad
+ M=\frac{uu^{\mathsf T}}{(1+z)^3}
+             +\frac{vv^{\mathsf T}}{(1-z)^3}.
+\]
+The other three quadrants give the same estimate with the
+correspondingly reflected $Q$. In the orthonormal basis
+$(1,1)/\sqrt2,(1,-1)/\sqrt2$ we obtain
+\[
+ w^2 M^{-1}
+ =
+ \begin{pmatrix}
+ (1-z^2)^2&-2wz(1-z^2)\\
+ -2wz(1-z^2)& w^2(1+3z^2)
+ \end{pmatrix}.
+\]
+The first diagonal entry is the larger one because
+$w\le1-|z|$ and $1+3z^2\le(1+|z|)^2$.
+The maximum absolute row sum therefore gives
+\[
+ M\ge\frac{w^2}{B} I,\qquad
+ B=(1-z^2)^2+2w|z|(1-z^2).
+\]
+By \eqref{sq:trace} and Cauchy--Schwarz we conclude that
+\[
+ 2E\ \ge\ 4D_*\int_{\mathcal T}\frac{w^2}{B}\,dx\,dy
+     \ \ge\ 4D_*\frac{\big(\int_{\mathcal T}w^2\big)^2}
+                             {\int_{\mathcal T}w^2B}
+     =4D_*\frac{(1/12)^2}{89/1008}.
+\]
+For the last equality integrate in $(w,z)$, with area element
+$\frac12\,dw\,dz$ and $|z|\le1-w$. In particular
+$\int_{\mathcal T}w^i|z|^j=i!j!/(i+j+2)!$ for nonnegative
+integers $i,j$.
+
+This proves $E\ge14D_*/89$. It gives $E\ge\delta/8$
+for $0<\delta\le1/2$. For $\delta\ge1/2$ take $g=1/4$
+in the direct estimate to get
+$E\ge\delta/4-1/18\ge\delta/8$.
+Pass to the supremum of the initial deficits by continuity,
+with the zero case immediate. This proves
+Theorem~\ref{sq:retention}.\hfill$\square$
+
+\paragraph{Scope of the formalization.}
+The file \texttt{ChordLoss.lean} verifies the scalar speed
+bound, the diagonal and determinant calculations, a trace
+inequality for the inverse of a positive two-by-two matrix,
+the moment arithmetic and the last numerical deductions.
+The construction of the price, the grid, metric differentiation
+and the integral inequalities are proved in the text.
+
 \section*{Acknowledgment}
 
 I asked Astra, an AI assistant from OpenAI, to study arithmetic
 tensor geometry, to read the original OpenAI papers and to seek
-a stronger result on the square test.
-Astra identified Eto's Problem~7.13,
-developed the mathematical arguments, wrote and ran the finite
-checks, formalized the results identified in Section~3 in Lean~4,
-reviewed the sources and drafted the manuscript.
+a stronger result on the square test. For this revision I asked
+Astra to study further work by OpenAI, including the arithmetic
+tensor curve and synthetic arithmetic cohomology. The prescribed
+price theorem in \cite[Theorem~2.2]{sqATC} prompted a return
+to the precision question. The proof here uses the earlier
+geometric theorem of \cite{sqEUC}.
+Astra identified Eto's Problem~7.13, developed the mathematical
+arguments, reviewed the sources, wrote and ran the finite
+checks, formalized the parts identified in Sections~3 and~12
+in Lean~4 and drafted the manuscript.
 
 \begin{thebibliography}{99}
 \raggedright
@@ -2975,10 +3461,27 @@ and
 \href{https://github.com/WillyNilsson/AstrasMathematicalUniversality/blob/6098b8eb2aabc5e04f622d4a313a330386637995/research/v88/transverse.md}{vertical block argument},
 accessed 27 December 2026.
 
+\bibitem{sqDeep}
+W. Nilsson,
+\href{https://github.com/WillyNilsson/AstrasMathematicalUniversality/blob/6098b8eb2aabc5e04f622d4a313a330386637995/research/v88/deep.md}{From one bad reduction to quadratic precision},
+\href{https://github.com/WillyNilsson/AstrasMathematicalUniversality/blob/6098b8eb2aabc5e04f622d4a313a330386637995/research/v88/deepproof.md}{Construction of the high-precision crossing}
+and \href{https://github.com/WillyNilsson/AstrasMathematicalUniversality/blob/6098b8eb2aabc5e04f622d4a313a330386637995/research/v88/deepvalue.md}{What the zero-rate boundary measures},
+research notes V88, commit \texttt{6098b8e}, December 2026.
+
+\bibitem{sqMin}
+W. Nilsson,
+\href{https://github.com/WillyNilsson/AstrasMathematicalUniversality/blob/6098b8eb2aabc5e04f622d4a313a330386637995/research/v88/minorants.md}{What the local decomposition actually maximizes},
+research notes V88, commit \texttt{6098b8e}, December 2026.
+
 \bibitem{sqEUC}
 OpenAI,
 Euclidean geometry in the asymptotic spectrum of tensors,
 \href{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{24 November 2026}.
+
+\bibitem{sqATC}
+OpenAI,
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.pdf}{The arithmetic tensor curve, Paper I},
+30 December 2026 edition.
 
 \bibitem{sqATG}
 OpenAI,

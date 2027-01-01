@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Geometric bounds and fusion for the square test in arithmetic tensor geometry · Zirun Nie</title>
-<meta name="description" content="For the ternary square test we raise the universal lower bound from 2.90912466 log 3 to 3.45701708 log 3. Involutive and Hecke braid families attain the full value in every dimension.">
+<meta name="description" content="For the ternary square test we raise the universal lower bound from 2.90912466 log 3 to 3.45701708 log 3. At quadratic precision the supremal deficit retains at least one eighth of the initial deficit.">
 <meta name="citation_title" content="Geometric bounds and fusion for the square test in arithmetic tensor geometry">
 <meta name="citation_author" content="Nie, Zirun">
 <meta name="citation_publication_date" content="2026/12/27">
@@ -37,21 +37,22 @@ pre{background:#eff3f1;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;
 h1,h2,p,li{overflow-wrap:anywhere}ul{padding-left:1.2em}li{margin:.12em 0}.cite{padding:1.2em;background:#f1f5f3}a{overflow-wrap:anywhere}</style>
 </head>
 <body><main>
-<header><p class="series"><a href="https://ghoulrabbit.github.io/">Research preprints</a> · Version 1.2</p>
+<header><p class="series"><a href="https://ghoulrabbit.github.io/">Research preprints</a> · Version 2.0</p>
 <h1>Geometric bounds and fusion for the square test in arithmetic tensor geometry</h1>
-<p>Zirun Nie · Qiuzhen College, Tsinghua University · 27 December 2026</p></header>
-<nav><a href="paper.pdf">Read the PDF</a><a href="paper.tex">Source</a><a href="https://github.com/GhoulRabbit/arithmetic-tensor-square-test/tree/v1.2">Version 1.2</a><a href="https://github.com/GhoulRabbit/arithmetic-tensor-square-test">Repository</a><a href="https://github.com/GhoulRabbit/arithmetic-tensor-square-test/tree/v1.0">First edition</a><a href="https://github.com/GhoulRabbit/arithmetic-tensor-square-test/tree/v1.1">Version 1.1</a></nav>
+<p>Zirun Nie · Qiuzhen College, Tsinghua University · 2 January 2027</p></header>
+<nav><a href="paper.pdf">Read the PDF</a><a href="paper.tex">Source</a><a href="https://github.com/GhoulRabbit/arithmetic-tensor-square-test/tree/v2.0">Version 2.0</a><a href="https://github.com/GhoulRabbit/arithmetic-tensor-square-test">Repository</a><a href="https://github.com/GhoulRabbit/arithmetic-tensor-square-test/tree/v1.0">First edition</a><a href="https://github.com/GhoulRabbit/arithmetic-tensor-square-test/tree/v1.1">Version 1.1</a><a href="https://github.com/GhoulRabbit/arithmetic-tensor-square-test/tree/v1.2">Version 1.2</a></nav>
 <p>For the ternary square test we raise the universal lower bound from 2.90912466 log 3 to 3.45701708 log 3. Involutive and Hecke braid families attain the full value in every dimension.</p>
+<h2>Quadratic precision</h2><p>Theorem 12.1 shows that if a lift modulo a prime ideal has deficit δ per log letter, then for every sufficiently large n a lift on 2ⁿ letters can retain any fixed deficit below δ/8 at quadratic precision and quadratic log height. This holds for ordinary homogeneous plane prices over number fields and all rational flats in the sense of Eto. Whether a positive deficit occurs remains open.</p><p><a href="paper.pdf#page=47">Theorem and proof</a> · <a href="lean/audit-2.0.txt">Axiom queries</a></p>
 <h2>Original problem</h2>
 <p><a href="https://hexagonmath.org/pdf/2612.04265v4#page=45">Tokuhiro Eto, Problem 7.13, pp. 45–46</a></p>
 <p>Must every lift of the two opposite identity wires modulo two attain the full square value for every flat?</p><p>Theorems 1.1 and 3.1 strengthen the lower bound for every alphabet. The paper proves equality for the specified involutive and Hecke braid lifts, including spectral grids, and for horizontal flags with successive quotients of dimension at most two. It also gives sharp spectral thresholds for a family of finite certificates. The unrestricted ternary case remains open.</p>
-<section lang="zh"><h2>算术张量几何方形检验的几何界与融合方法</h2><p>模二为两对对边恒等连线的整数张量，在方形上的值是否总为 4 log q？我们提高了所有字母数的统一下界。三元时系数从约 2.90912466 提高到约 3.45701708。对文中两类辫算子产生的提升及各商维数至多为二的水平不变旗，证明满值。任意三元提升仍待解决。</p></section>
+<section lang="zh"><h2>算术张量几何方形检验的几何界与融合方法</h2><p>模二为两对对边恒等连线的整数张量，在方形上的值是否总为 4 log q？我们提高了所有字母数的统一下界。三元时系数从约 2.90912466 提高到约 3.45701708。对文中两类辫算子产生的提升及各商维数至多为二的水平不变旗，证明满值。任意三元提升仍待解决。定理 12.1 证明，若某个素理想下存在按字母数的对数归一化的损失 δ，则对所有充分大的 n，都能在每边 2ⁿ 个字母、同余精度与对数高度均为二次量级的条件下，保住任意小于 δ/8 的损失。一般情形是否存在正损失仍然开放。</p></section>
 <h2>Lean verification</h2>
-<p>Lean verifies the two-sided rational register orbit for every alphabet of size q ≥ 2, every finite remote register and every rational crossing with odd denominators reducing to the identity modulo two. It also verifies that the two explicit bounds differ by more than (2 − √2) log 2 for every q ≥ 2. The geometric derivation of the bounds, the fusion results and the certificate theorems are proved in the paper.</p>
-<p><a href="lean/README.md">Sources and instructions</a> · <a href="lean/verification.txt">Verification record</a> · <a href="lean/checked-sources.sha256">Source checksums</a></p>
+<p>Lean verifies the two-sided rational register orbit for every alphabet of size q ≥ 2, every finite remote register and every rational crossing with odd denominators reducing to the identity modulo two. It also verifies that the two explicit bounds differ by more than (2 − √2) log 2 for every q ≥ 2. The geometric derivation of the bounds, the fusion results and the certificate theorems are proved in the paper. In Section 12 Lean checks the trace and two-by-two matrix inequalities, moment arithmetic and final constants. The construction of a simultaneous price, the grid estimates, differentiation and the integrals remain paper proofs.</p>
+<p><a href="lean/README.md">Sources and instructions</a> · <a href="lean/verification-4.37.1.json">Verification record</a> · <a href="lean/checked-sources.sha256">Source checksums</a></p>
 <h2>Citation</h2>
-<p class="cite">Zirun Nie. Geometric bounds and fusion for the square test in arithmetic tensor geometry. Preprint, version 1.2, 27 December 2026. https://github.com/GhoulRabbit/arithmetic-tensor-square-test/tree/v1.2</p>
+<p class="cite">Zirun Nie. Geometric bounds and fusion for the square test in arithmetic tensor geometry. Preprint, version 2.0, 2 January 2027. https://github.com/GhoulRabbit/arithmetic-tensor-square-test/tree/v2.0</p>
 <p><a href="CITATION.cff">Citation file</a> · <a href="SHA256SUMS">File checksums</a></p>
-<h2>Finite checks</h2><ul><li><a href="build.txt">Version 1.1 build record</a></li><li><a href="check-bidirectional.py">check-bidirectional.py</a></li><li><a href="check-delay.py">check-delay.py</a></li><li><a href="check-dual.py">check-dual.py</a></li><li><a href="check-hecke.py">check-hecke.py</a></li><li><a href="check-rll.py">check-rll.py</a></li><li><a href="check-source.py">check-source.py</a></li><li><a href="check.py">check.py</a></li><li><a href="results.txt">results.txt</a></li><li><a href="run.py">run.py</a></li><li><a href="sources.json">sources.json</a></li></ul>
-<footer><a href="https://github.com/GhoulRabbit/arithmetic-tensor-square-test/blob/v1.2/README.md">Notes and verification</a> · <a href="https://ghoulrabbit.github.io/zh/">论文总目</a></footer>
+<h2>Finite checks</h2><ul><li><a href="build.txt">Version 2.0 build record</a></li><li><a href="check-bidirectional.py">check-bidirectional.py</a></li><li><a href="check-delay.py">check-delay.py</a></li><li><a href="check-dual.py">check-dual.py</a></li><li><a href="check-hecke.py">check-hecke.py</a></li><li><a href="check-rll.py">check-rll.py</a></li><li><a href="check-source.py">check-source.py</a></li><li><a href="check.py">check.py</a></li><li><a href="results.txt">results.txt</a></li><li><a href="run.py">run.py</a></li><li><a href="sources.json">sources.json</a></li></ul>
+<footer><a href="https://github.com/GhoulRabbit/arithmetic-tensor-square-test/blob/v2.0/README.md">Notes and verification</a> · <a href="https://ghoulrabbit.github.io/zh/">论文总目</a></footer>
 </main></body></html>

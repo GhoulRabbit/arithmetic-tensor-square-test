@@ -6,8 +6,8 @@ authors:
   - family-names: Nie
     given-names: Zirun
     affiliation: "Qiuzhen College, Tsinghua University"
-version: "1.2"
-date-released: "2026-12-27"
+version: "2.0"
+date-released: "2027-01-02"
 repository-code: "https://github.com/GhoulRabbit/arithmetic-tensor-square-test"
 url: "https://ghoulrabbit.github.io/arithmetic-tensor-square-test/"
 preferred-citation:
@@ -16,7 +16,7 @@ preferred-citation:
   authors:
     - family-names: Nie
       given-names: Zirun
-  year: 2026
-  month: 12
-  version: "1.2"
-  url: "https://github.com/GhoulRabbit/arithmetic-tensor-square-test/tree/v1.2"
+  year: 2027
+  month: 1
+  version: "2.0"
+  url: "https://github.com/GhoulRabbit/arithmetic-tensor-square-test/tree/v2.0"

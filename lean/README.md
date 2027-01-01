@@ -1,6 +1,6 @@
-# Lean verification for the square test, version 1.2
+# Lean verification for the square test, version 2.0
 
-The Lean development covers two results from Section 3 of the paper.
+The Lean development covers two results from Section 3 and parts of the proof in Section 12.
 
 ## Exact scope
 
@@ -20,6 +20,8 @@ The Lean development covers two results from Section 3 of the paper.
   (2 − √2) log 2 for every integer q at least two. The proof compares
   the expressions directly by a polynomial identity and a squared
   Cauchy inequality. In particular it has no assumption on a preflat.
+
+* In [ChordLoss.lean](ChordLoss.lean), the eight declarations in Square157.ChordLoss check the reduction from the two speeds to the trace, the diagonal ordering, determinant and dual trace estimates for the two-by-two matrix, the arithmetic of the five moments and the concluding comparison. The moment values are substituted as rational numbers. The analytic argument for those moments, the valuation estimates, the grid and the passage to metric speeds in Section 12 remain in the text.
 
 The geometric strip inequalities and limiting arguments, the
 derivation of the square-test bounds for preflats, the asymptotic
@@ -49,9 +51,9 @@ rational matrix. Negative steps transpose before inversion.
 
 ## Lean 4.37.1
 
-7 source files compiled with 0 warnings. The [record](verification-4.37.1.json) gives the source hashes, build order, warning counts and dependency revisions. The [toolchain](lean-toolchain) and [Lake configuration](lakefile.toml) fix Lean and [mathlib](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf).
+8 source files compiled with 0 warnings. The [record](verification-4.37.1.json) gives the source hashes, build order, warning counts and dependency revisions. The [toolchain](lean-toolchain) and [Lake configuration](lakefile.toml) fix Lean and [mathlib](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf).
 
-All 11 axiom sets agree with the Lean 4.19.0 record.
+All 11 prior axiom reports agree with the preceding release. The [19 named checks](audit-2.0.txt) use only the three standard axioms of Lean.
 
 The direct build used the default warning policy. The logs were checked separately for warnings. The earlier scripts and verification records refer to Lean 4.19.0. The current run used direct compilation and separate axiom checks.
 
